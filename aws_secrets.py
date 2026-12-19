@@ -113,8 +113,10 @@ def load_secrets_from_aws(secret_name: Optional[str] = None, region_name: Option
         True if secrets were loaded from AWS, False if fell back to .env
     """
     # First, load .env file to get AWS configuration (if any)
-    load_dotenv()
-    
+    # override=True so a stale shell variable (e.g. OPENROUTER_MODEL left over
+    # from an earlier session) can't silently beat the value in .env.
+    load_dotenv(override=True)
+
     # Get AWS configuration
     secret_name = secret_name or os.getenv("AWS_SECRET_NAME")
     region_name = region_name or os.getenv("AWS_REGION", "us-east-1")

@@ -1,8 +1,20 @@
 """
-LangGraph Router Agent - AstraDB vs Web Crawl
+LangGraph PDF + Web Assistant — multi-agent supervisor (with the original router kept)
 FastAPI-powered REST API with PDF ingestion into AstraDB and live web crawling.
 
 Python Version: 3.13.1
+
+How /ask answers a question (AGENT_MODE):
+    supervisor (default)  A supervisor agent calls two specialist agents as tools:
+                            - pdf_agent : search_pdf_knowledge   (AstraDB)
+                            - web_agent : web_search + crawl_page (DuckDuckGo + page reader)
+                          The supervisor decides which to call, and can call both in
+                          parallel for questions that need documents AND current news.
+    router                The original graph: one LLM call picks ASTRADB or WEB_CRAWL,
+                          then a fixed retrieve -> generate pipeline runs.
+    Override per request with {"mode": "router"} in the /ask body, which makes it easy
+    to compare the two on the same question. If the supervisor answers without
+    consulting any specialist, the request falls back to the router automatically.
 
 Required .env variables:
     OPENROUTER_API_KEY (or OPENAI_API_KEY)  – LLM & embedding credentials
@@ -10,27 +22,32 @@ Required .env variables:
     ASTRA_DB_APPLICATION_TOKEN              – AstraDB application token
     ASTRA_DB_COLLECTION                     – (optional, default: "default_collection")
     ASTRA_DB_KEYSPACE                       – (optional, default: "default_keyspace")
+    AGENT_MODE                              – (optional, "supervisor" | "router", default: supervisor)
+    AGENT_LLM_MODEL                         – (optional, default: "qwen/qwen3.7-plus")
+    SUPERVISOR_RECURSION_LIMIT              – (optional, default: 12) max steps for the supervisor
+    SUBAGENT_RECURSION_LIMIT                – (optional, default: 10) max steps per specialist
 
 Install dependencies:
     pip install fastapi uvicorn pypdf langchain-text-splitters \
-                duckduckgo-search beautifulsoup4 requests lxml
+                duckduckgo-search beautifulsoup4 requests lxml \
+                "langchain>=1.0" "langgraph>=1.0"
 
 Run with:
     uvicorn langgraph_pdf_webcrawl_router_agent:app --host 0.0.0.0 --port 8000 --reload
 
 Endpoints:
     POST /upload     - Upload a PDF and store its chunks into AstraDB
-    POST /ask        - Submit a question (routed to AstraDB or Web Crawl)
+    POST /ask        - Submit a question (answered by the supervisor or the router)
     GET  /documents  - List all ingested PDF documents tracked in memory
     GET  /health     - Health check
     GET  /docs       - Auto-generated Swagger UI
 
-Web-crawl flow (replaces Wikipedia):
-    1. DuckDuckGo search  →  top N result URLs
-    2. requests + BeautifulSoup  →  fetch & clean page text
-    3. Concatenated content passed to LLM for answer generation
+Code layout:
+    agentflo/tools/   typed @tool functions (search_pdf_knowledge, web_search, crawl_page)
+    agentflo/agents/  pdf_agent, web_agent, supervisor — one module each
+    agentflo/runner.py   run_supervisor(), the entry point /ask calls
+    agentflo/web_utils.py  SSRF-safe fetching, HTML cleaning, DuckDuckGo search
 """
-# CHANGE: Import SSL configuration FIRST, before any HTTP clients are initialized
 from typing import Annotated, Literal, Optional
 from typing_extensions import TypedDict
 
@@ -41,30 +58,33 @@ from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 import io
-import re
 import os
 import time
 import hashlib
 import logging
-import requests
 from datetime import datetime, timezone
-from urllib.parse import urlparse
-
-from bs4 import BeautifulSoup
-from duckduckgo_search import DDGS
 
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from pypdf import PdfReader
 
+# config must be imported before agentflo: it loads AWS Secrets Manager / .env
+# values into os.environ, which agentflo reads lazily.
 from config import (
-    create_embeddings,
-    create_llm,
-    create_vector_store,
     openrouter_model,
     openrouter_model_dimensions,
 )
+
+from agentflo.runner import run_supervisor
+from agentflo.services import get_embeddings, get_llm, get_vector_store
+from agentflo.settings import (
+    WEB_SEARCH_MAX_RESULTS,
+    get_agent_mode,
+    get_llm_model,
+)
+from agentflo.web_utils import search_and_crawl
 
 
 # ============================================================================
@@ -81,27 +101,9 @@ logger = logging.getLogger(__name__)
 # ============================================================================
 # CONSTANTS
 # ============================================================================
-
-# Number of URLs DuckDuckGo returns for a web-crawl query
-WEB_SEARCH_MAX_RESULTS: int = 5
-
-# Max characters scraped from a single page (keeps LLM context manageable)
-WEB_PAGE_MAX_CHARS: int = 4000
-
-# HTTP request timeout in seconds
-HTTP_TIMEOUT: int = 10
-
-# User-agent sent with every crawl request
-CRAWL_USER_AGENT: str = (
-    "Mozilla/5.0 (compatible; LangGraphBot/1.0; +https://example.com/bot)"
-)
-
-# Domains that are unlikely to return useful plain text
-BLOCKED_DOMAINS: frozenset[str] = frozenset({
-    "youtube.com", "youtu.be", "twitter.com", "x.com",
-    "instagram.com", "facebook.com", "tiktok.com",
-    "linkedin.com", "reddit.com",
-})
+# The crawl constants (WEB_SEARCH_MAX_RESULTS, WEB_PAGE_MAX_CHARS, HTTP_TIMEOUT,
+# CRAWL_USER_AGENT, BLOCKED_DOMAINS) now live in agentflo/settings.py so the
+# tools and this script share one definition. Imported at the top of this file.
 
 
 # ============================================================================
@@ -109,13 +111,14 @@ BLOCKED_DOMAINS: frozenset[str] = frozenset({
 # ============================================================================
 
 app = FastAPI(
-    title="LangGraph Router Agent API",
+    title="LangGraph PDF + Web Assistant API",
     description=(
-        "Upload PDFs into AstraDB and ask questions. "
-        "The routing agent decides whether to answer from your uploaded "
-        "documents (AstraDB) or by crawling live web pages."
+        "Upload PDFs into AstraDB and ask questions. A supervisor agent consults "
+        "a PDF specialist (your uploaded documents) and a web specialist (live "
+        "pages), in parallel when a question needs both. The original single-"
+        "router pipeline is still available via AGENT_MODE=router."
     ),
-    version="3.0.0",
+    version="4.0.0",
 )
 
 
@@ -175,7 +178,14 @@ class QuestionRequest(BaseModel):
         default=WEB_SEARCH_MAX_RESULTS,
         ge=1,
         le=10,
-        description="How many web pages to crawl when the web-crawl path is chosen.",
+        description="Max web pages to read per question (enforced as a budget on the crawl tool).",
+    )
+    mode: Optional[Literal["supervisor", "router"]] = Field(
+        default=None,
+        description=(
+            "Override AGENT_MODE for this request: 'supervisor' (multi-agent) or 'router' "
+            "(original single-router graph). Useful for comparing answers."
+        ),
     )
 
 
@@ -194,14 +204,27 @@ class RetrievedDocument(BaseModel):
 
 class QuestionResponse(BaseModel):
     question: str
-    route_decision: str = Field(description="ASTRADB or WEB_CRAWL")
+    route_decision: str = Field(
+        description=(
+            "Which sources were used: ASTRADB, WEB_CRAWL, or ASTRADB+WEB_CRAWL when the "
+            "supervisor consulted both. (The router mode only ever returns one of the first two.)"
+        )
+    )
     answer: str
     retrieved_documents: list[RetrievedDocument]
     crawled_pages: list[CrawledPage] = Field(
         default_factory=list,
-        description="Pages fetched during a WEB_CRAWL turn (empty for ASTRADB turns).",
+        description="Web pages read while answering (empty when only PDFs were used).",
     )
     duration_seconds: float
+    agent_mode: str = Field(
+        default="router",
+        description="'supervisor', 'router', or 'router_fallback' (supervisor consulted no specialist).",
+    )
+    agents_called: list[str] = Field(
+        default_factory=list,
+        description="Specialist agents the supervisor consulted, e.g. ['pdf_agent', 'web_agent'].",
+    )
 
 
 class HealthResponse(BaseModel):
@@ -210,6 +233,7 @@ class HealthResponse(BaseModel):
     embedding_model: str
     astradb_collection: str
     ingested_documents: int
+    agent_mode: str = "supervisor"
 
 
 # ============================================================================
@@ -229,14 +253,12 @@ class State(TypedDict):
 # SHARED SERVICES (via config.py)
 # ============================================================================
 
-llm = create_llm(
-    model="qwen/qwen3-235b-a22b",
-    temperature=0,
-    app_title="LangGraph PDF WebCrawl Router Agent",
-)
-
-embeddings = create_embeddings()
-astra_vector_store = create_vector_store(embeddings)
+# Created once here so a bad credential or unreachable AstraDB fails at startup
+# (as before). The tools and agents obtain the very same instances through
+# agentflo.services, so everything shares one LLM client and one vector store.
+llm = get_llm()
+embeddings = get_embeddings()
+astra_vector_store = get_vector_store()
 
 
 # ============================================================================
@@ -290,140 +312,9 @@ def chunk_pages(
 # ============================================================================
 # WEB CRAWL HELPERS
 # ============================================================================
-
-def _is_blocked(url: str) -> bool:
-    """Return True if the URL's domain is in the blocked list."""
-    try:
-        host = urlparse(url).netloc.lower().lstrip("www.")
-        return any(host == d or host.endswith("." + d) for d in BLOCKED_DOMAINS)
-    except Exception:
-        return False
-
-
-def _clean_html(html: str) -> str:
-    """
-    Strip HTML tags and collapse whitespace.
-    Tries to pull <article> / <main> first for cleaner text;
-    falls back to <body>.
-    """
-    soup = BeautifulSoup(html, "lxml")
-
-    for tag in soup(["script", "style", "nav", "header", "footer",
-                     "aside", "form", "noscript", "iframe"]):
-        tag.decompose()
-
-    container = (
-        soup.find("article")
-        or soup.find("main")
-        or soup.find("div", {"id": re.compile(r"content|main|article", re.I)})
-        or soup.body
-    )
-
-    raw_text = (container or soup).get_text(separator="\n")
-    lines = [ln.strip() for ln in raw_text.splitlines() if ln.strip()]
-    return "\n".join(lines)
-
-
-def _page_title(html: str) -> str:
-    """Extract <title> text from HTML."""
-    soup = BeautifulSoup(html, "lxml")
-    tag = soup.find("title")
-    return tag.get_text(strip=True) if tag else "Untitled"
-
-
-def search_and_crawl(query: str, max_results: int = WEB_SEARCH_MAX_RESULTS) -> list[dict]:
-    """
-    1. Run a DuckDuckGo text search for *query*.
-    2. Filter blocked domains.
-    3. Fetch each page with requests.
-    4. Clean the HTML to plain text.
-    5. Return a list of dicts: {url, title, content, snippet}.
-    """
-    crawled: list[dict] = []
-
-    clean_query = " ".join(query.strip().split())
-    logger.info("Cleaned query: '%s' (original: '%s')", clean_query, query)
-
-    # ── DuckDuckGo search ────────────────────────────────────────────────
-    try:
-        with DDGS() as ddgs:
-            results = list(ddgs.text(clean_query, max_results=max_results * 2))
-
-            if not results and "?" in clean_query:
-                query_no_qmark = clean_query.replace("?", "").strip()
-                logger.info("No results found, retrying without '?': %s", query_no_qmark)
-                results = list(ddgs.text(query_no_qmark, max_results=max_results * 2))
-
-            if not results:
-                key_terms = " ".join(
-                    word for word in clean_query.split()
-                    if word.lower() not in {
-                        "who", "what", "where", "when", "why", "how",
-                        "is", "are", "the", "of", "?",
-                    }
-                )
-                if key_terms and key_terms != clean_query:
-                    logger.info("No results found, retrying with key terms: %s", key_terms)
-                    results = list(ddgs.text(key_terms, max_results=max_results * 2))
-
-    except Exception as exc:
-        logger.error("DuckDuckGo search failed: %s", exc)
-        return []
-
-    logger.info("DuckDuckGo returned %d raw results for query: %s", len(results), clean_query)
-
-    for result in results:
-        if len(crawled) >= max_results:
-            break
-
-        url: str = result.get("href", "")
-        ddg_snippet: str = result.get("body", "")
-
-        if not url or _is_blocked(url):
-            logger.debug("Skipping blocked/empty URL: %s", url)
-            continue
-
-        # ── Fetch page ───────────────────────────────────────────────────
-        try:
-            resp = requests.get(
-                url,
-                timeout=HTTP_TIMEOUT,
-                headers={"User-Agent": CRAWL_USER_AGENT},
-                allow_redirects=True,
-            )
-            resp.raise_for_status()
-            content_type = resp.headers.get("Content-Type", "")
-            if "text/html" not in content_type:
-                logger.debug("Skipping non-HTML response at %s (%s)", url, content_type)
-                continue
-        except Exception as exc:
-            logger.warning("Failed to fetch %s: %s", url, exc)
-            continue
-
-        # ── Parse & clean ────────────────────────────────────────────────
-        try:
-            title = _page_title(resp.text)
-            full_text = _clean_html(resp.text)
-        except Exception as exc:
-            logger.warning("HTML parsing error for %s: %s", url, exc)
-            continue
-
-        if not full_text.strip():
-            logger.debug("Empty text after cleaning for %s", url)
-            continue
-
-        truncated = full_text[:WEB_PAGE_MAX_CHARS]
-
-        crawled.append({
-            "url": url,
-            "title": title,
-            "content": truncated,
-            "snippet": ddg_snippet[:300],
-        })
-        logger.info("Crawled (%d/%d): %s", len(crawled), max_results, url)
-
-    logger.info("Web crawl finished — %d pages collected", len(crawled))
-    return crawled
+# _is_blocked, _clean_html, _page_title and search_and_crawl moved to
+# agentflo/web_utils.py (now SSRF-safe) so the legacy router graph below and the
+# new web tools share one implementation. search_and_crawl is imported at the top.
 
 
 # ============================================================================
@@ -804,56 +695,103 @@ async def list_documents():
     "/ask",
     response_model=QuestionResponse,
     tags=["Agent"],
-    summary="Ask a question — routed to AstraDB or web crawl automatically",
+    summary="Ask a question — a supervisor agent consults the PDF and/or web specialists",
 )
 async def ask_question(payload: QuestionRequest):
     """
-    Submit a question. The agent will:
+    Submit a question.
 
-    1. **Route** — decide between AstraDB (uploaded PDFs) and live web crawling.
-    2. **Retrieve** — either fetch AstraDB chunks or search + crawl web pages.
-    3. **Generate** — produce a grounded answer with source citations.
+    **supervisor mode (default)** — a supervisor agent decides which specialists to
+    consult and combines their answers:
+
+    1. **PDF agent** searches your uploaded documents (AstraDB).
+    2. **Web agent** searches the web and reads the most relevant pages.
+    3. For questions that need both, the supervisor calls them **in parallel**.
+
+    **router mode** — the original pipeline: route to AstraDB *or* web crawl, retrieve,
+    generate. Select it with `AGENT_MODE=router`, or per request with `"mode": "router"`.
     """
     start = time.perf_counter()
-    logger.info("Received question: %s", payload.question)
+    mode = payload.mode or get_agent_mode()
+    top_k = payload.top_k or 4
+    max_web_results = payload.max_web_results or WEB_SEARCH_MAX_RESULTS
+    logger.info("Received question (mode=%s): %s", mode, payload.question)
 
-    try:
-        final_state = AGENT.invoke({
-            "messages": [HumanMessage(content=payload.question)],
-            "route_decision": "",
-            "retrieved_docs": [],
-            "crawled_pages": [],
-            "top_k": payload.top_k,
-            "max_web_results": payload.max_web_results,
-        })
-    except Exception as exc:
-        logger.error("Agent error: %s", exc)
-        raise HTTPException(status_code=500, detail=f"Agent execution failed: {exc}")
+    agent_mode = mode
+    agents_called: list[str] = []
+    answer = ""
+    route_decision = "UNKNOWN"
+    retrieved_docs: list[dict] = []
+    crawled_pages: list[dict] = []
+
+    # Both paths are blocking (several LLM calls), so they run in a worker thread.
+    # Calling them directly from this async function would freeze the event loop,
+    # including /health, which the ALB uses to decide whether the task is alive.
+    if mode == "supervisor":
+        try:
+            run = await run_in_threadpool(
+                run_supervisor,
+                payload.question,
+                top_k=top_k,
+                max_web_results=max_web_results,
+                session_docs=[d["filename"] for d in INGESTED_DOCS.values()],
+            )
+        except Exception as exc:
+            logger.error("Supervisor error: %s", exc)
+            raise HTTPException(status_code=500, detail=f"Agent execution failed: {exc}")
+
+        if run.agents_called:
+            answer = run.answer
+            route_decision = run.route_decision
+            agents_called = run.agents_called
+            retrieved_docs = run.retrieved_docs
+            crawled_pages = run.crawled_pages
+        else:
+            # An answer that consulted no specialist is not grounded in any source.
+            logger.warning("Supervisor consulted no specialist; falling back to the router.")
+            agent_mode = "router_fallback"
+
+    if agent_mode != "supervisor":
+        try:
+            final_state = await run_in_threadpool(
+                AGENT.invoke,
+                {
+                    "messages": [HumanMessage(content=payload.question)],
+                    "route_decision": "",
+                    "retrieved_docs": [],
+                    "crawled_pages": [],
+                    "top_k": top_k,
+                    "max_web_results": max_web_results,
+                },
+            )
+        except Exception as exc:
+            logger.error("Agent error: %s", exc)
+            raise HTTPException(status_code=500, detail=f"Agent execution failed: {exc}")
+
+        answer = final_state["messages"][-1].content
+        route_decision = final_state.get("route_decision", "UNKNOWN")
+        retrieved_docs = final_state.get("retrieved_docs", [])
+        crawled_pages = final_state.get("crawled_pages", [])
 
     duration = round(time.perf_counter() - start, 3)
-    answer = final_state["messages"][-1].content
-
-    retrieved_documents = [
-        RetrievedDocument(
-            rank=doc["rank"],
-            source=doc["source"],
-            content=doc["content"],
-            metadata=doc.get("metadata", {}),
-        )
-        for doc in final_state.get("retrieved_docs", [])
-    ]
-
-    crawled_pages = [
-        CrawledPage(**p) for p in final_state.get("crawled_pages", [])
-    ]
 
     return QuestionResponse(
         question=payload.question,
-        route_decision=final_state.get("route_decision", "UNKNOWN"),
+        route_decision=route_decision,
         answer=answer,
-        retrieved_documents=retrieved_documents,
-        crawled_pages=crawled_pages,
+        retrieved_documents=[
+            RetrievedDocument(
+                rank=doc["rank"],
+                source=doc["source"],
+                content=doc["content"],
+                metadata=doc.get("metadata", {}),
+            )
+            for doc in retrieved_docs
+        ],
+        crawled_pages=[CrawledPage(**p) for p in crawled_pages],
         duration_seconds=duration,
+        agent_mode=agent_mode,
+        agents_called=agents_called,
     )
 
 
@@ -867,10 +805,11 @@ async def health_check():
     """Returns configuration info without making any external API calls."""
     return HealthResponse(
         status="ok",
-        llm_model="qwen/qwen3-235b-a22b",
+        llm_model=get_llm_model(),
         embedding_model=openrouter_model,
         astradb_collection=os.getenv("ASTRA_DB_COLLECTION", "default_collection"),
         ingested_documents=len(INGESTED_DOCS),
+        agent_mode=get_agent_mode(),
     )
 
 

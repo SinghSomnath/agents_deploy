@@ -79,7 +79,7 @@ def create_embeddings() -> OpenAIEmbeddings:
 # LLM (Chat model)
 # ──────────────────────────────────────────────
 def create_llm(
-    model: str = "qwen/qwen3-235b-a22b",
+    model: str = "qwen/qwen3.7-plus",
     temperature: float = 0,
     app_title: str = "GenAI-LangChain",
 ) -> ChatOpenAI:
@@ -88,7 +88,7 @@ def create_llm(
     Falls back to direct OpenAI (gpt-4o) if OPENROUTER_API_KEY is not set.
 
     Args:
-        model: OpenRouter model identifier (e.g. "qwen/qwen3-235b-a22b",
+        model: OpenRouter model identifier (e.g. "qwen/qwen3.7-plus",
                "openai/gpt-4o", "anthropic/claude-sonnet-4-20250514").
         temperature: Sampling temperature.
         app_title: Value for the X-Title header on OpenRouter.
