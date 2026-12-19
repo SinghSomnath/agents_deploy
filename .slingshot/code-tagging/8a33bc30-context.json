@@ -1,0 +1,115 @@
+{
+  "filename": "Dockerfile",
+  "path": "Dockerfile",
+  "version": "1.1",
+  "files": {
+    "3c4a0641": {
+      "value": [
+        {
+          "programming_language": "Dockerfile",
+          "fileName": "Dockerfile",
+          "relativeFilePath": "Dockerfile",
+          "startLine": [
+            1
+          ],
+          "endLine": [
+            12
+          ]
+        }
+      ]
+    },
+    "b9a8f9ff": {
+      "value": [
+        {
+          "programming_language": "",
+          "fileName": ".env",
+          "relativeFilePath": ".env",
+          "startLine": [
+            1
+          ],
+          "endLine": [
+            10
+          ]
+        }
+      ]
+    },
+    "81514aa7": {
+      "value": [
+        {
+          "programming_language": "Dockerfile",
+          "fileName": "Dockerfile",
+          "relativeFilePath": "Dockerfile",
+          "startLine": [
+            1
+          ],
+          "endLine": [
+            19
+          ]
+        }
+      ]
+    },
+    "dc543774": {
+      "value": [
+        {
+          "programming_language": "PowerShell",
+          "fileName": "abc.ps1",
+          "relativeFilePath": "abc.ps1",
+          "startLine": [
+            1
+          ],
+          "endLine": [
+            46
+          ]
+        }
+      ]
+    },
+    "f00bc20f": {
+      "value": [
+        {
+          "programming_language": "Dockerfile",
+          "fileName": "Dockerfile",
+          "relativeFilePath": "Dockerfile",
+          "startLine": [
+            1
+          ],
+          "endLine": [
+            23
+          ]
+        }
+      ]
+    }
+  },
+  "promptMessage": {
+    "df17efca": {
+      "value": "how to run the created, attached docker file ?"
+    },
+    "22cfbef7": {
+      "value": "so here teh docker os is not reurtining anything although , pease see the below >>> C:\\ws-all\\agents_deploy>docker run -d -p 8000:8000 --env-file .env --name langgraph-agent-container langgraph-agent\n2ede5b105fb87b385f81f90f9864641e67d811ed516da9ee413dd6531a383c21"
+    },
+    "59fc9bdf": {
+      "value": "the dociker file is changed to as you suggested and created run again docker build -t langgraph-agent . and then again below 3 thinsg were observed >>>> C:\\ws-all\\agents_deploy>docker run -d -p 8000:8000 --env-file .env --name langgraph-agent-container langgraph-agent\n2ede5b105fb87b385f81f90f9864641e67d811ed516da9ee413dd6531a383c21\n\nC:\\ws-all\\agents_deploy>curl http://localhost:8000/health\ncurl: (7) Failed to connect to localhost:8000 after 2255 ms: Could not connect to server"
+    },
+    "7a58e80d": {
+      "value": "I get below >>>> C:\\ws-all\\agents_deploy>docker logs langgraph-agent-container\nINFO:aws_secrets:🔧 Initializing environment configuration...\nINFO:aws_secrets:ℹ️  AWS Secrets Manager disabled (USE_AWS_SECRETS not set to true)\nINFO:aws_secrets:📄 Using .env file for configuration\nINFO:aws_secrets:📄 Environment loaded from .env file\nINFO:aws_secrets:✅ Environment initialization complete\n/usr/local/lib/python3.13/site-packages/langchain_openai/embeddings/base.py:272: UserWarning: WARNING! encoding_"
+    },
+    "4f0676f3": {
+      "value": "in step 1 >>> I can't find step num 2 which is - Find your corporate CA certificate  but tehre are many listed certificates"
+    },
+    "037348f7": {
+      "value": "now it gives below output >>> (base) PS C:\\ws-all\\agents_deploy> .\\abc.ps1 > nn.txt\nâœ… Connection successful to https://openrouter.ai\n\nCertificate Details:\n-------------------\nIssuer:  E=certadmin@netskope.com, CN=ca.publicisgroupe.de.goskope.com, OU=cd850a461d174b1e7a0db97048ad4a25, O=Publicis Groupe, L=london, S=GB, C=GB\nSubject: CN=openrouter.ai\nValid From: 9/8/2026 4:31:05 PM\nValid To:   10/8/2027 4:31:05 PM\n\nâš ï¸  This appears to be a CORPORATE PROXY certificate!\n   Your network is interc"
+    },
+    "5459e3fc": {
+      "value": "now it's throwing below error with the updated docker file >>> C:\\ws-all\\agents_deploy>docker build -t langgraph-agent .\n[+] Building 10.4s (7/12)                                                                                       docker:desktop-linux\n => [internal] load build definition from Dockerfile                                                                            0.0s\n => => transferring dockerfile: 627B                                                                             "
+    },
+    "5cdf25e1": {
+      "value": "the recent output now is >>> docker: Error response from daemon: Conflict. The container name \"/langgraph-agent-container\" is already in use by container \"2ede5b105fb87b385f81f90f9864641e67d811ed516da9ee413dd6531a383c21\". You have to remove (or rename) that container to be able to reuse that name."
+    },
+    "8d76d886": {
+      "value": "I have done the above but still I am getting the below error >>>> INFO:aws_secrets:🔧 Initializing environment configuration...\nINFO:aws_secrets:ℹ️  AWS Secrets Manager disabled (USE_AWS_SECRETS not set to true)\nINFO:aws_secrets:📄 Using .env file for configuration\nINFO:aws_secrets:📄 Environment loaded from .env file\nINFO:aws_secrets:✅ Environment initialization complete\n/usr/local/lib/python3.13/site-packages/langchain_openai/embeddings/base.py:272: UserWarning: WARNING! encoding_format is not"
+    }
+  },
+  "localPrompts": {},
+  "remotePrompts": {},
+  "figma": {},
+  "jira": {}
+}

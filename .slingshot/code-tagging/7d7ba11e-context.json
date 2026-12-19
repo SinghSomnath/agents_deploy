@@ -1,0 +1,93 @@
+{
+  "filename": "README.md",
+  "path": "README.md",
+  "version": "1.1",
+  "files": {
+    "cecf5f01": {
+      "value": [
+        {
+          "programming_language": "Python",
+          "fileName": "langgraph_pdf_webcrawl_router_agent.py",
+          "relativeFilePath": "langgraph_pdf_webcrawl_router_agent.py",
+          "startLine": [
+            1
+          ],
+          "endLine": [
+            899
+          ]
+        },
+        {
+          "programming_language": "Python",
+          "fileName": "populate_astradb.py",
+          "relativeFilePath": "populate_astradb.py",
+          "startLine": [
+            1
+          ],
+          "endLine": [
+            408
+          ]
+        },
+        {
+          "programming_language": "text",
+          "fileName": "requirements.txt",
+          "relativeFilePath": "requirements.txt",
+          "startLine": [
+            1
+          ],
+          "endLine": [
+            226
+          ]
+        },
+        {
+          "programming_language": "Python",
+          "fileName": "config.py",
+          "relativeFilePath": "config.py",
+          "startLine": [
+            1
+          ],
+          "endLine": [
+            198
+          ]
+        },
+        {
+          "programming_language": "",
+          "fileName": ".env",
+          "relativeFilePath": ".env",
+          "startLine": [
+            1
+          ],
+          "endLine": [
+            1
+          ]
+        }
+      ]
+    },
+    "2637b063": {
+      "value": [
+        {
+          "programming_language": "Python",
+          "fileName": "config.py",
+          "relativeFilePath": "c:\\ws-all\\agents_deploy\\config.py",
+          "startLine": [
+            1
+          ],
+          "endLine": [
+            198
+          ]
+        }
+      ]
+    }
+  },
+  "promptMessage": {
+    "7df9f12c": {
+      "value": "Read my entire work space and create a suitable readme.md file"
+    },
+    "7027f2ff": {
+      "value": "In the commit message wI want to delete the .env file change logs - how can I do that"
+    }
+  },
+  "localPrompts": {},
+  "remotePrompts": {},
+  "figma": {},
+  "jira": {}
+}

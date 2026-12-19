@@ -1,0 +1,112 @@
+{
+  "config.py": {
+    "filename": "config.py",
+    "path": "config.py",
+    "version": "1.2",
+    "contextFile": null,
+    "chunks": {
+      "126293": {
+        "user": "Somnath Singh",
+        "model": "gpt-4.1",
+        "timestamp": 1790199689,
+        "platform": "VisualStudioCode",
+        "product": "AIPP",
+        "productVersion": "3.4.0",
+        "source": "agent",
+        "type": "agentEditTool",
+        "extraContext": {
+          "promptMessage": "ab7a64fd",
+          "files": "04d670bf"
+        },
+        "hash": "15642bfd",
+        "messageId": "system_58d784e0-b797-11f1-9be2-0bfe4d063631",
+        "codeBlockId": null,
+        "isActive": true,
+        "hoverData": "\n### Slingshot Generated Code\n\n- **user**: Somnath Singh\n- **model**: gpt-4.1\n- **timestamp**: 9/24/2026, 3:11:29 AM\n- **source**: agent\n- **type**: agentEditTool\n"
+      },
+      "43f3a7": {
+        "user": "Somnath Singh",
+        "model": "claude-sonnet-4-5@20250929",
+        "timestamp": 1794345381,
+        "platform": "VisualStudioCode",
+        "product": "AIPP",
+        "productVersion": "3.6.1",
+        "source": "chat",
+        "type": "copyCode",
+        "extraContext": {},
+        "hash": "0e82b82e",
+        "messageId": "system_57473fc0-d9f8-11f1-8d51-d3079b9f9742",
+        "codeBlockId": "system_57473fc0-d9f8-11f1-8d51-d3079b9f9742-Codeblock-9",
+        "isActive": false,
+        "hoverData": "\n### Slingshot Generated Code\n\n- **user**: Somnath Singh\n- **model**: claude-sonnet-4-5@20250929\n- **timestamp**: 11/11/2026, 2:46:21 AM\n- **source**: chat\n- **type**: copyCode\n"
+      },
+      "a83591": {
+        "user": "Somnath Singh",
+        "model": "claude-sonnet-4-5@20250929",
+        "timestamp": 1794345400,
+        "platform": "VisualStudioCode",
+        "product": "AIPP",
+        "productVersion": "3.6.1",
+        "source": "chat",
+        "type": "copyCode",
+        "extraContext": {},
+        "hash": "ee3ee07a",
+        "messageId": "system_57473fc0-d9f8-11f1-8d51-d3079b9f9742",
+        "codeBlockId": "system_57473fc0-d9f8-11f1-8d51-d3079b9f9742-Codeblock-9",
+        "isActive": true,
+        "hoverData": "\n### Slingshot Generated Code\n\n- **user**: Somnath Singh\n- **model**: claude-sonnet-4-5@20250929\n- **timestamp**: 11/11/2026, 2:46:40 AM\n- **source**: chat\n- **type**: copyCode\n"
+      }
+    },
+    "lines": {
+      "11": {
+        "chunkId": "a83591",
+        "hash": "709bc8fa",
+        "encoded": "import%20ssl_config",
+        "prevChunkIds": []
+      },
+      "12": {
+        "chunkId": "a83591",
+        "hash": "a4f82247",
+        "encoded": "from%20openai%20import%20OpenAI",
+        "prevChunkIds": []
+      },
+      "13": {
+        "chunkId": "a83591",
+        "hash": "b7a79901",
+        "encoded": "from%20langchain_openai%20import%20OpenAIEmbeddings",
+        "prevChunkIds": []
+      },
+      "58": {
+        "chunkId": "126293",
+        "hash": "b47d8a75",
+        "encoded": ")",
+        "prevChunkIds": []
+      },
+      "95": {
+        "chunkId": "126293",
+        "hash": "7b3e5b2a",
+        "encoded": "api_key=openrouter_key,",
+        "prevChunkIds": []
+      },
+      "96": {
+        "chunkId": "126293",
+        "hash": "05d426e5",
+        "encoded": "base_url=OPENROUTER_BASE_URL,",
+        "prevChunkIds": []
+      },
+      "99": {
+        "chunkId": "126293",
+        "hash": "37b5fbe8",
+        "encoded": "default_headers=%7B",
+        "prevChunkIds": []
+      },
+      "102": {
+        "chunkId": "126293",
+        "hash": "5421b540",
+        "encoded": "%7D,",
+        "prevChunkIds": []
+      }
+    },
+    "_prevLineCount": 193
+  }
+}

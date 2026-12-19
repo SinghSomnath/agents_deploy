@@ -1,0 +1,201 @@
+{
+  "abc.ps1": {
+    "filename": "abc.ps1",
+    "path": "abc.ps1",
+    "version": "1.2",
+    "contextFile": null,
+    "chunks": {
+      "e4555a": {
+        "user": "You",
+        "model": "claude-sonnet-4-5@20250929",
+        "timestamp": 1791788643,
+        "platform": "VisualStudioCode",
+        "product": "AIPP",
+        "productVersion": "3.5.0",
+        "source": "chat",
+        "type": "copyCode",
+        "extraContext": {
+          "promptMessage": "65c92375",
+          "files": "fbd4bc20"
+        },
+        "hash": "e9367ce9",
+        "messageId": "system_c10503e0-c60a-11f1-9b6c-dd1a88848155",
+        "codeBlockId": "system_c10503e0-c60a-11f1-9b6c-dd1a88848155-Codeblock-1",
+        "isActive": false,
+        "hoverData": "\n### Slingshot Generated Code\n\n- **user**: You\n- **model**: claude-sonnet-4-5@20250929\n- **timestamp**: 10/12/2026, 12:34:03 PM\n- **source**: chat\n- **type**: copyCode\n"
+      },
+      "0659b4": {
+        "user": "You",
+        "model": "claude-sonnet-4-5@20250929",
+        "timestamp": 1791788684,
+        "platform": "VisualStudioCode",
+        "product": "AIPP",
+        "productVersion": "3.5.0",
+        "source": "chat",
+        "type": "compareCode",
+        "extraContext": {
+          "promptMessage": "65c92375",
+          "files": "fbd4bc20"
+        },
+        "hash": "633c0840",
+        "messageId": "system_c10503e0-c60a-11f1-9b6c-dd1a88848155",
+        "codeBlockId": "system_c10503e0-c60a-11f1-9b6c-dd1a88848155-Codeblock-2",
+        "isActive": false,
+        "hoverData": "\n### Slingshot Generated Code\n\n- **user**: You\n- **model**: claude-sonnet-4-5@20250929\n- **timestamp**: 10/12/2026, 12:34:44 PM\n- **source**: chat\n- **type**: compareCode\n"
+      },
+      "4510cf": {
+        "user": "You",
+        "model": "claude-sonnet-4-5@20250929",
+        "timestamp": 1791788686,
+        "platform": "VisualStudioCode",
+        "product": "AIPP",
+        "productVersion": "3.5.0",
+        "source": "chat",
+        "type": "copyCode",
+        "extraContext": {
+          "promptMessage": "65c92375",
+          "files": "fbd4bc20"
+        },
+        "hash": "633c0840",
+        "messageId": "system_c10503e0-c60a-11f1-9b6c-dd1a88848155",
+        "codeBlockId": "system_c10503e0-c60a-11f1-9b6c-dd1a88848155-Codeblock-2",
+        "isActive": false,
+        "hoverData": "\n### Slingshot Generated Code\n\n- **user**: You\n- **model**: claude-sonnet-4-5@20250929\n- **timestamp**: 10/12/2026, 12:34:46 PM\n- **source**: chat\n- **type**: copyCode\n"
+      },
+      "c13dd2": {
+        "user": "You",
+        "model": "claude-sonnet-4-5@20250929",
+        "timestamp": 1791789815,
+        "platform": "VisualStudioCode",
+        "product": "AIPP",
+        "productVersion": "3.5.0",
+        "source": "chat",
+        "type": "copyCode",
+        "extraContext": {
+          "promptMessage": "037348f7",
+          "files": "dc543774"
+        },
+        "hash": "1180969d",
+        "messageId": "system_4156ad30-c60d-11f1-9b6c-dd1a88848155",
+        "codeBlockId": "system_4156ad30-c60d-11f1-9b6c-dd1a88848155-Codeblock-1",
+        "isActive": true,
+        "hoverData": "\n### Slingshot Generated Code\n\n- **user**: You\n- **model**: claude-sonnet-4-5@20250929\n- **timestamp**: 10/12/2026, 12:53:35 PM\n- **source**: chat\n- **type**: copyCode\n"
+      }
+    },
+    "lines": {
+      "0": {
+        "chunkId": "c13dd2",
+        "hash": "7da005ab",
+        "encoded": "#%20Export%20Netskope%20corporate%20CA%20certificate",
+        "prevChunkIds": [
+          "4510cf"
+        ]
+      },
+      "1": {
+        "chunkId": "c13dd2",
+        "hash": "3639c0d1",
+        "encoded": "$url%20=%20%22https://openrouter.ai%22",
+        "prevChunkIds": [
+          "4510cf"
+        ]
+      },
+      "2": {
+        "chunkId": "c13dd2",
+        "hash": "f1bd7e3b",
+        "encoded": "$request%20=%20%5BSystem.Net.WebRequest%5D::Create($url)",
+        "prevChunkIds": []
+      },
+      "4": {
+        "chunkId": "c13dd2",
+        "hash": "dd092fe6",
+        "encoded": "try%20%7B",
+        "prevChunkIds": [
+          "4510cf"
+        ]
+      },
+      "5": {
+        "chunkId": "c13dd2",
+        "hash": "82cb1d3b",
+        "encoded": "$response%20=%20$request.GetResponse()",
+        "prevChunkIds": []
+      },
+      "6": {
+        "chunkId": "c13dd2",
+        "hash": "801b4eab",
+        "encoded": "$cert%20=%20$request.ServicePoint.Certificate",
+        "prevChunkIds": [
+          "4510cf"
+        ]
+      },
+      "8": {
+        "chunkId": "c13dd2",
+        "hash": "8fd307fb",
+        "encoded": "#%20Export%20to%20file",
+        "prevChunkIds": []
+      },
+      "9": {
+        "chunkId": "c13dd2",
+        "hash": "3713baeb",
+        "encoded": "$bytes%20=%20$cert.Export(%5BSystem.Security.Cryptography.X509Certificates.X509ContentType%5D::Cert)",
+        "prevChunkIds": [
+          "4510cf"
+        ]
+      },
+      "10": {
+        "chunkId": "c13dd2",
+        "hash": "cfd13f91",
+        "encoded": "%5BSystem.IO.File%5D::WriteAllBytes(%22$PWD%5Cnetskope-ca.crt%22,%20$bytes)",
+        "prevChunkIds": [
+          "4510cf"
+        ]
+      },
+      "12": {
+        "chunkId": "c13dd2",
+        "hash": "597acb3d",
+        "encoded": "Write-Host%20%22%E2%9C%85%20Certificate%20exported%20to:%20$PWD%5Cnetskope-ca.crt%22%20-ForegroundColor%20Green",
+        "prevChunkIds": [
+          "4510cf"
+        ]
+      },
+      "14": {
+        "chunkId": "c13dd2",
+        "hash": "63450315",
+        "encoded": "$response.Close()",
+        "prevChunkIds": [
+          "4510cf"
+        ]
+      },
+      "15": {
+        "chunkId": "c13dd2",
+        "hash": "c8f9d1c3",
+        "encoded": "%7D",
+        "prevChunkIds": [
+          "4510cf"
+        ]
+      },
+      "16": {
+        "chunkId": "c13dd2",
+        "hash": "1bb09791",
+        "encoded": "catch%20%7B",
+        "prevChunkIds": [
+          "4510cf"
+        ]
+      },
+      "17": {
+        "chunkId": "c13dd2",
+        "hash": "029f6a11",
+        "encoded": "Write-Host%20%22%E2%9D%8C%20Failed%20to%20export%20certificate:%20$($_.Exception.Message)%22%20-ForegroundColor%20Red",
+        "prevChunkIds": [
+          "4510cf"
+        ]
+      },
+      "18": {
+        "chunkId": "c13dd2",
+        "hash": "ee20bc2a",
+        "encoded": "%7D",
+        "prevChunkIds": []
+      }
+    },
+    "_prevLineCount": 46
+  }
+}

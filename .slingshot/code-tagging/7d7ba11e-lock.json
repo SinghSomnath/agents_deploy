@@ -1,0 +1,2503 @@
+{
+  "README.md": {
+    "filename": "README.md",
+    "path": "README.md",
+    "version": "1.2",
+    "contextFile": null,
+    "chunks": {
+      "2e434d": {
+        "user": "Somnath Singh",
+        "model": "gpt-4.1",
+        "timestamp": 1790201425,
+        "platform": "VisualStudioCode",
+        "product": "AIPP",
+        "productVersion": "3.4.0",
+        "source": "agent",
+        "type": "agentWriteTool",
+        "extraContext": {
+          "promptMessage": "7df9f12c",
+          "files": "cecf5f01"
+        },
+        "hash": "f3367cad",
+        "messageId": "system_fee393d0-b79a-11f1-9be2-0bfe4d063631",
+        "codeBlockId": null,
+        "isActive": true,
+        "hoverData": "\n### Slingshot Generated Code\n\n- **user**: Somnath Singh\n- **model**: gpt-4.1\n- **timestamp**: 9/24/2026, 3:40:25 AM\n- **source**: agent\n- **type**: agentWriteTool\n"
+      }
+    },
+    "lines": {
+      "0": {
+        "chunkId": "2e434d",
+        "hash": "316eca5e",
+        "encoded": "#%20LangGraph%20PDF%20WebCrawl%20Router%20Agent",
+        "prevChunkIds": []
+      },
+      "2": {
+        "chunkId": "2e434d",
+        "hash": "06c836e9",
+        "encoded": "%5B!%5BPython%5D(https://img.shields.io/badge/Python-3.13.1-blue.svg)%5D(https://www.python.org/downloads/)",
+        "prevChunkIds": []
+      },
+      "3": {
+        "chunkId": "2e434d",
+        "hash": "91ac93ec",
+        "encoded": "%5B!%5BFastAPI%5D(https://img.shields.io/badge/FastAPI-0.116.1-009688.svg)%5D(https://fastapi.tiangolo.com/)",
+        "prevChunkIds": []
+      },
+      "4": {
+        "chunkId": "2e434d",
+        "hash": "2846d090",
+        "encoded": "%5B!%5BLangChain%5D(https://img.shields.io/badge/LangChain-0.3.27-1C3C3C.svg)%5D(https://www.langchain.com/)",
+        "prevChunkIds": []
+      },
+      "5": {
+        "chunkId": "2e434d",
+        "hash": "4a6fb25b",
+        "encoded": "%5B!%5BLangGraph%5D(https://img.shields.io/badge/LangGraph-0.6.7-orange.svg)%5D(https://langchain-ai.github.io/langgraph/)",
+        "prevChunkIds": []
+      },
+      "6": {
+        "chunkId": "2e434d",
+        "hash": "d7fe62cf",
+        "encoded": "%5B!%5BLicense%5D(https://img.shields.io/badge/License-MIT-green.svg)%5D(LICENSE)",
+        "prevChunkIds": []
+      },
+      "8": {
+        "chunkId": "2e434d",
+        "hash": "f6112d6f",
+        "encoded": "A%20FastAPI-powered%20intelligent%20routing%20agent%20that%20combines%20**PDF%20document%20ingestion**%20into%20AstraDB%20vector%20store%20with%20**live%20web%20crawling**%20capabilities.%20The%20agent%20automatically%20decides%20whether%20to%20answer%20questions%20from%20your%20uploaded%20documents%20or%20by%20searching%20and%20crawling%20the%20web%20in%20real-time.",
+        "prevChunkIds": []
+      },
+      "10": {
+        "chunkId": "2e434d",
+        "hash": "e7478c26",
+        "encoded": "##%20%F0%9F%8C%9F%20Features",
+        "prevChunkIds": []
+      },
+      "12": {
+        "chunkId": "2e434d",
+        "hash": "560881dc",
+        "encoded": "###%20%F0%9F%A4%96%20Intelligent%20Routing",
+        "prevChunkIds": []
+      },
+      "13": {
+        "chunkId": "2e434d",
+        "hash": "eeca572d",
+        "encoded": "-%20**LangGraph-based%20state%20machine**%20for%20decision%20making",
+        "prevChunkIds": []
+      },
+      "14": {
+        "chunkId": "2e434d",
+        "hash": "b1066059",
+        "encoded": "-%20Automatic%20routing%20between:",
+        "prevChunkIds": []
+      },
+      "15": {
+        "chunkId": "2e434d",
+        "hash": "7499fb7f",
+        "encoded": "-%20**AstraDB**:%20Domain-specific%20documents%20(PDFs,%20company%20docs,%20technical%20manuals)",
+        "prevChunkIds": []
+      },
+      "16": {
+        "chunkId": "2e434d",
+        "hash": "d2171659",
+        "encoded": "-%20**Web%20Crawl**:%20Live%20web%20search%20via%20DuckDuckGo%20+%20page%20scraping",
+        "prevChunkIds": []
+      },
+      "17": {
+        "chunkId": "2e434d",
+        "hash": "70b1184f",
+        "encoded": "-%20Context-aware%20routing%20logic%20that%20considers%20uploaded%20documents",
+        "prevChunkIds": []
+      },
+      "19": {
+        "chunkId": "2e434d",
+        "hash": "dc3d801f",
+        "encoded": "###%20%F0%9F%93%84%20PDF%20Document%20Processing",
+        "prevChunkIds": []
+      },
+      "20": {
+        "chunkId": "2e434d",
+        "hash": "57012923",
+        "encoded": "-%20Upload%20and%20ingest%20PDF%20files%20into%20AstraDB%20vector%20database",
+        "prevChunkIds": []
+      },
+      "21": {
+        "chunkId": "2e434d",
+        "hash": "70d2c0a4",
+        "encoded": "-%20Automatic%20text%20extraction%20using%20**pypdf**",
+        "prevChunkIds": []
+      },
+      "22": {
+        "chunkId": "2e434d",
+        "hash": "bb8543d1",
+        "encoded": "-%20Intelligent%20chunking%20with%20overlap%20using%20**RecursiveCharacterTextSplitter**",
+        "prevChunkIds": []
+      },
+      "23": {
+        "chunkId": "2e434d",
+        "hash": "3adc8b47",
+        "encoded": "-%20SHA-256%20fingerprinting%20to%20prevent%20duplicate%20uploads",
+        "prevChunkIds": []
+      },
+      "24": {
+        "chunkId": "2e434d",
+        "hash": "ccc5e9b2",
+        "encoded": "-%20Page-level%20metadata%20tracking",
+        "prevChunkIds": []
+      },
+      "26": {
+        "chunkId": "2e434d",
+        "hash": "836c93e1",
+        "encoded": "###%20%F0%9F%8C%90%20Web%20Crawling",
+        "prevChunkIds": []
+      },
+      "27": {
+        "chunkId": "2e434d",
+        "hash": "43d1b347",
+        "encoded": "-%20DuckDuckGo%20search%20integration%20for%20current%20information",
+        "prevChunkIds": []
+      },
+      "28": {
+        "chunkId": "2e434d",
+        "hash": "30af2eae",
+        "encoded": "-%20Smart%20HTML%20parsing%20with%20BeautifulSoup%20(extracts%20main%20content)",
+        "prevChunkIds": []
+      },
+      "29": {
+        "chunkId": "2e434d",
+        "hash": "00ec61be",
+        "encoded": "-%20Blocked%20domain%20filtering%20(social%20media,%20video%20sites)",
+        "prevChunkIds": []
+      },
+      "30": {
+        "chunkId": "2e434d",
+        "hash": "4be86360",
+        "encoded": "-%20Retry%20logic%20with%20multiple%20query%20strategies",
+        "prevChunkIds": []
+      },
+      "31": {
+        "chunkId": "2e434d",
+        "hash": "48bc61df",
+        "encoded": "-%20User-agent%20rotation%20and%20timeout%20handling",
+        "prevChunkIds": []
+      },
+      "33": {
+        "chunkId": "2e434d",
+        "hash": "73b9653e",
+        "encoded": "###%20%F0%9F%94%8D%20Vector%20Search",
+        "prevChunkIds": []
+      },
+      "34": {
+        "chunkId": "2e434d",
+        "hash": "17cd8555",
+        "encoded": "-%20**AstraDB**%20as%20vector%20store%20backend",
+        "prevChunkIds": []
+      },
+      "35": {
+        "chunkId": "2e434d",
+        "hash": "eea5fab7",
+        "encoded": "-%20**OpenRouter%20API**%20for%20embeddings%20(Qwen%208B%20by%20default)",
+        "prevChunkIds": []
+      },
+      "36": {
+        "chunkId": "2e434d",
+        "hash": "7fd67931",
+        "encoded": "-%20Configurable%20similarity%20search%20(top-k%20retrieval)",
+        "prevChunkIds": []
+      },
+      "37": {
+        "chunkId": "2e434d",
+        "hash": "839f9d34",
+        "encoded": "-%20Source%20attribution%20with%20file%20names%20and%20page%20numbers",
+        "prevChunkIds": []
+      },
+      "39": {
+        "chunkId": "2e434d",
+        "hash": "d8a41380",
+        "encoded": "###%20%F0%9F%9A%80%20RESTful%20API",
+        "prevChunkIds": []
+      },
+      "40": {
+        "chunkId": "2e434d",
+        "hash": "d4b81a7b",
+        "encoded": "-%20**FastAPI**%20framework%20with%20automatic%20OpenAPI%20docs",
+        "prevChunkIds": []
+      },
+      "41": {
+        "chunkId": "2e434d",
+        "hash": "9c89691f",
+        "encoded": "-%20Swagger%20UI%20at%20%60/docs%60",
+        "prevChunkIds": []
+      },
+      "42": {
+        "chunkId": "2e434d",
+        "hash": "ee70bb82",
+        "encoded": "-%20Four%20main%20endpoints:%20%60/upload%60,%20%60/ask%60,%20%60/documents%60,%20%60/health%60",
+        "prevChunkIds": []
+      },
+      "43": {
+        "chunkId": "2e434d",
+        "hash": "267b4ab4",
+        "encoded": "-%20Comprehensive%20request/response%20models%20with%20Pydantic",
+        "prevChunkIds": []
+      },
+      "44": {
+        "chunkId": "2e434d",
+        "hash": "8a5235ac",
+        "encoded": "-%20Global%20exception%20handling",
+        "prevChunkIds": []
+      },
+      "46": {
+        "chunkId": "2e434d",
+        "hash": "2f1c6824",
+        "encoded": "##%20%F0%9F%93%8B%20Table%20of%20Contents",
+        "prevChunkIds": []
+      },
+      "48": {
+        "chunkId": "2e434d",
+        "hash": "1058cee7",
+        "encoded": "-%20%5BPrerequisites%5D(#-prerequisites)",
+        "prevChunkIds": []
+      },
+      "49": {
+        "chunkId": "2e434d",
+        "hash": "1f9c3c16",
+        "encoded": "-%20%5BInstallation%5D(#-installation)",
+        "prevChunkIds": []
+      },
+      "50": {
+        "chunkId": "2e434d",
+        "hash": "e03d9168",
+        "encoded": "-%20%5BEnvironment%20Configuration%5D(#-environment-configuration)",
+        "prevChunkIds": []
+      },
+      "51": {
+        "chunkId": "2e434d",
+        "hash": "953e8bc0",
+        "encoded": "-%20%5BUsage%5D(#-usage)",
+        "prevChunkIds": []
+      },
+      "52": {
+        "chunkId": "2e434d",
+        "hash": "4e476b1a",
+        "encoded": "-%20%5BRunning%20the%20API%20Server%5D(#running-the-api-server)",
+        "prevChunkIds": []
+      },
+      "53": {
+        "chunkId": "2e434d",
+        "hash": "2fbddfe5",
+        "encoded": "-%20%5BPopulating%20Sample%20Data%5D(#populating-sample-data)",
+        "prevChunkIds": []
+      },
+      "54": {
+        "chunkId": "2e434d",
+        "hash": "49fc5663",
+        "encoded": "-%20%5BAPI%20Endpoints%5D(#api-endpoints)",
+        "prevChunkIds": []
+      },
+      "55": {
+        "chunkId": "2e434d",
+        "hash": "c80b4a16",
+        "encoded": "-%20%5BArchitecture%5D(#-architecture)",
+        "prevChunkIds": []
+      },
+      "56": {
+        "chunkId": "2e434d",
+        "hash": "0d641e1f",
+        "encoded": "-%20%5BConfiguration%5D(#-configuration)",
+        "prevChunkIds": []
+      },
+      "57": {
+        "chunkId": "2e434d",
+        "hash": "2c571fdd",
+        "encoded": "-%20%5BTroubleshooting%5D(#-troubleshooting)",
+        "prevChunkIds": []
+      },
+      "58": {
+        "chunkId": "2e434d",
+        "hash": "aa74864a",
+        "encoded": "-%20%5BProject%20Structure%5D(#-project-structure)",
+        "prevChunkIds": []
+      },
+      "59": {
+        "chunkId": "2e434d",
+        "hash": "ff1d28e2",
+        "encoded": "-%20%5BContributing%5D(#-contributing)",
+        "prevChunkIds": []
+      },
+      "60": {
+        "chunkId": "2e434d",
+        "hash": "13c77577",
+        "encoded": "-%20%5BLicense%5D(#-license)",
+        "prevChunkIds": []
+      },
+      "62": {
+        "chunkId": "2e434d",
+        "hash": "bd9489c5",
+        "encoded": "##%20%F0%9F%94%A7%20Prerequisites",
+        "prevChunkIds": []
+      },
+      "64": {
+        "chunkId": "2e434d",
+        "hash": "5bab0f3e",
+        "encoded": "-%20**Python%203.13.1**%20or%20higher",
+        "prevChunkIds": []
+      },
+      "65": {
+        "chunkId": "2e434d",
+        "hash": "fe7e66b7",
+        "encoded": "-%20**AstraDB%20Account**%20(free%20tier%20available%20at%20%5Bastra.datastax.com%5D(https://astra.datastax.com))",
+        "prevChunkIds": []
+      },
+      "66": {
+        "chunkId": "2e434d",
+        "hash": "0d34412a",
+        "encoded": "-%20**OpenRouter%20API%20Key**%20(get%20one%20at%20%5Bopenrouter.ai%5D(https://openrouter.ai))",
+        "prevChunkIds": []
+      },
+      "67": {
+        "chunkId": "2e434d",
+        "hash": "b08609cd",
+        "encoded": "-%20Virtual%20environment%20(recommended)",
+        "prevChunkIds": []
+      },
+      "69": {
+        "chunkId": "2e434d",
+        "hash": "6d01d42c",
+        "encoded": "##%20%F0%9F%93%A6%20Installation",
+        "prevChunkIds": []
+      },
+      "71": {
+        "chunkId": "2e434d",
+        "hash": "811cb4d6",
+        "encoded": "###%201.%20Clone%20the%20Repository",
+        "prevChunkIds": []
+      },
+      "73": {
+        "chunkId": "2e434d",
+        "hash": "34c5a2f0",
+        "encoded": "%60%60%60bash",
+        "prevChunkIds": []
+      },
+      "74": {
+        "chunkId": "2e434d",
+        "hash": "6557728a",
+        "encoded": "git%20clone%20%3Cyour-repo-url%3E",
+        "prevChunkIds": []
+      },
+      "75": {
+        "chunkId": "2e434d",
+        "hash": "1d68ffaa",
+        "encoded": "cd%20agents_deploy",
+        "prevChunkIds": []
+      },
+      "76": {
+        "chunkId": "2e434d",
+        "hash": "930da210",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "78": {
+        "chunkId": "2e434d",
+        "hash": "9b73bcdc",
+        "encoded": "###%202.%20Create%20Virtual%20Environment",
+        "prevChunkIds": []
+      },
+      "80": {
+        "chunkId": "2e434d",
+        "hash": "e3d6d61e",
+        "encoded": "%60%60%60bash",
+        "prevChunkIds": []
+      },
+      "81": {
+        "chunkId": "2e434d",
+        "hash": "192ceaf3",
+        "encoded": "#%20Windows",
+        "prevChunkIds": []
+      },
+      "82": {
+        "chunkId": "2e434d",
+        "hash": "b0b4dd26",
+        "encoded": "python%20-m%20venv%20.venv",
+        "prevChunkIds": []
+      },
+      "83": {
+        "chunkId": "2e434d",
+        "hash": "12545415",
+        "encoded": ".venv%5CScripts%5Cactivate",
+        "prevChunkIds": []
+      },
+      "85": {
+        "chunkId": "2e434d",
+        "hash": "dd13ece5",
+        "encoded": "#%20Linux/macOS",
+        "prevChunkIds": []
+      },
+      "86": {
+        "chunkId": "2e434d",
+        "hash": "0677fbf2",
+        "encoded": "python3%20-m%20venv%20.venv",
+        "prevChunkIds": []
+      },
+      "87": {
+        "chunkId": "2e434d",
+        "hash": "f5dfc8fa",
+        "encoded": "source%20.venv/bin/activate",
+        "prevChunkIds": []
+      },
+      "88": {
+        "chunkId": "2e434d",
+        "hash": "1888d09b",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "90": {
+        "chunkId": "2e434d",
+        "hash": "b66f0b74",
+        "encoded": "###%203.%20Install%20Dependencies",
+        "prevChunkIds": []
+      },
+      "92": {
+        "chunkId": "2e434d",
+        "hash": "90355be9",
+        "encoded": "%60%60%60bash",
+        "prevChunkIds": []
+      },
+      "93": {
+        "chunkId": "2e434d",
+        "hash": "73363ca5",
+        "encoded": "pip%20install%20-r%20requirements.txt",
+        "prevChunkIds": []
+      },
+      "94": {
+        "chunkId": "2e434d",
+        "hash": "a0ce97e1",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "96": {
+        "chunkId": "2e434d",
+        "hash": "69ee6c59",
+        "encoded": "**Key%20Dependencies:**",
+        "prevChunkIds": []
+      },
+      "97": {
+        "chunkId": "2e434d",
+        "hash": "9da8d32a",
+        "encoded": "-%20%60fastapi%60%20-%20Web%20framework",
+        "prevChunkIds": []
+      },
+      "98": {
+        "chunkId": "2e434d",
+        "hash": "5ba8e7ce",
+        "encoded": "-%20%60uvicorn%60%20-%20ASGI%20server",
+        "prevChunkIds": []
+      },
+      "99": {
+        "chunkId": "2e434d",
+        "hash": "7b002317",
+        "encoded": "-%20%60langgraph%60%20-%20State%20machine%20orchestration",
+        "prevChunkIds": []
+      },
+      "100": {
+        "chunkId": "2e434d",
+        "hash": "a0263f68",
+        "encoded": "-%20%60langchain-astradb%60%20-%20AstraDB%20vector%20store%20integration",
+        "prevChunkIds": []
+      },
+      "101": {
+        "chunkId": "2e434d",
+        "hash": "51a24b2f",
+        "encoded": "-%20%60langchain-openai%60%20-%20OpenAI-compatible%20API%20wrapper",
+        "prevChunkIds": []
+      },
+      "102": {
+        "chunkId": "2e434d",
+        "hash": "2d556c8e",
+        "encoded": "-%20%60duckduckgo-search%60%20-%20Web%20search%20API",
+        "prevChunkIds": []
+      },
+      "103": {
+        "chunkId": "2e434d",
+        "hash": "2b81c46c",
+        "encoded": "-%20%60beautifulsoup4%60%20-%20HTML%20parsing",
+        "prevChunkIds": []
+      },
+      "104": {
+        "chunkId": "2e434d",
+        "hash": "105e1bba",
+        "encoded": "-%20%60pypdf%60%20-%20PDF%20text%20extraction",
+        "prevChunkIds": []
+      },
+      "105": {
+        "chunkId": "2e434d",
+        "hash": "d6c63f6c",
+        "encoded": "-%20%60python-dotenv%60%20-%20Environment%20variable%20management",
+        "prevChunkIds": []
+      },
+      "107": {
+        "chunkId": "2e434d",
+        "hash": "34dd65d4",
+        "encoded": "##%20%E2%9A%99%EF%B8%8F%20Environment%20Configuration",
+        "prevChunkIds": []
+      },
+      "109": {
+        "chunkId": "2e434d",
+        "hash": "f2964ac3",
+        "encoded": "###%201.%20Create%20%60.env%60%20File",
+        "prevChunkIds": []
+      },
+      "111": {
+        "chunkId": "2e434d",
+        "hash": "c63e5ffd",
+        "encoded": "Create%20a%20%60.env%60%20file%20in%20the%20project%20root:",
+        "prevChunkIds": []
+      },
+      "113": {
+        "chunkId": "2e434d",
+        "hash": "1d456a45",
+        "encoded": "%60%60%60bash",
+        "prevChunkIds": []
+      },
+      "114": {
+        "chunkId": "2e434d",
+        "hash": "0f18098d",
+        "encoded": "#%20OpenRouter%20API%20(for%20LLM%20and%20Embeddings)",
+        "prevChunkIds": []
+      },
+      "115": {
+        "chunkId": "2e434d",
+        "hash": "0fd243a0",
+        "encoded": "OPENROUTER_API_KEY=sk-or-v1-your-key-here",
+        "prevChunkIds": []
+      },
+      "116": {
+        "chunkId": "2e434d",
+        "hash": "e06d6855",
+        "encoded": "OPENROUTER_MODEL=qwen/qwen3-embedding-8b",
+        "prevChunkIds": []
+      },
+      "117": {
+        "chunkId": "2e434d",
+        "hash": "d0f2af8f",
+        "encoded": "OPENROUTER_MODEL_DIMENSIONS=4096",
+        "prevChunkIds": []
+      },
+      "119": {
+        "chunkId": "2e434d",
+        "hash": "2615f628",
+        "encoded": "#%20AstraDB%20Configuration",
+        "prevChunkIds": []
+      },
+      "120": {
+        "chunkId": "2e434d",
+        "hash": "d4349c6f",
+        "encoded": "ASTRA_DB_API_ENDPOINT=https://your-database-id-region.apps.astra.datastax.com",
+        "prevChunkIds": []
+      },
+      "121": {
+        "chunkId": "2e434d",
+        "hash": "916c7a4c",
+        "encoded": "ASTRA_DB_APPLICATION_TOKEN=AstraCS:your-token-here",
+        "prevChunkIds": []
+      },
+      "122": {
+        "chunkId": "2e434d",
+        "hash": "87415d45",
+        "encoded": "ASTRA_DB_COLLECTION=langgraph_collection",
+        "prevChunkIds": []
+      },
+      "123": {
+        "chunkId": "2e434d",
+        "hash": "386ccdaa",
+        "encoded": "#%20ASTRA_DB_KEYSPACE=default_keyspace%20%20#%20Optional%20-%20omit%20to%20use%20AstraDB%20default",
+        "prevChunkIds": []
+      },
+      "125": {
+        "chunkId": "2e434d",
+        "hash": "b8f264cd",
+        "encoded": "#%20Optional:%20LangChain%20Tracing",
+        "prevChunkIds": []
+      },
+      "126": {
+        "chunkId": "2e434d",
+        "hash": "98f92f42",
+        "encoded": "LANGCHAIN_API_KEY=lsv2_pt_your-key-here",
+        "prevChunkIds": []
+      },
+      "127": {
+        "chunkId": "2e434d",
+        "hash": "d866d324",
+        "encoded": "LANGCHAIN_PROJECT=GenAIAPPWithOPENAI",
+        "prevChunkIds": []
+      },
+      "129": {
+        "chunkId": "2e434d",
+        "hash": "a522f32c",
+        "encoded": "#%20Optional:%20Alternative%20LLM%20APIs",
+        "prevChunkIds": []
+      },
+      "130": {
+        "chunkId": "2e434d",
+        "hash": "35bff7f9",
+        "encoded": "OPENAI_API_KEY=sk-your-openai-key%20%20#%20Fallback%20if%20OpenRouter%20not%20set",
+        "prevChunkIds": []
+      },
+      "131": {
+        "chunkId": "2e434d",
+        "hash": "5d39887a",
+        "encoded": "GROQ_API_KEY=gsk_your-groq-key%20%20%20%20%20%20#%20For%20Groq%20models",
+        "prevChunkIds": []
+      },
+      "132": {
+        "chunkId": "2e434d",
+        "hash": "46c7f2d1",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "134": {
+        "chunkId": "2e434d",
+        "hash": "ab41d8a1",
+        "encoded": "###%202.%20Get%20AstraDB%20Credentials",
+        "prevChunkIds": []
+      },
+      "136": {
+        "chunkId": "2e434d",
+        "hash": "5de3dbcb",
+        "encoded": "1.%20Go%20to%20%5Bastra.datastax.com%5D(https://astra.datastax.com)",
+        "prevChunkIds": []
+      },
+      "137": {
+        "chunkId": "2e434d",
+        "hash": "5f08e181",
+        "encoded": "2.%20Create%20a%20new%20Serverless%20(Vector)%20database",
+        "prevChunkIds": []
+      },
+      "138": {
+        "chunkId": "2e434d",
+        "hash": "916ccd2a",
+        "encoded": "3.%20Copy%20the%20**API%20Endpoint**%20(from%20Connect%20tab)",
+        "prevChunkIds": []
+      },
+      "139": {
+        "chunkId": "2e434d",
+        "hash": "d589b0b2",
+        "encoded": "4.%20Generate%20an%20**Application%20Token**%20(Database%20Administrator%20role)",
+        "prevChunkIds": []
+      },
+      "140": {
+        "chunkId": "2e434d",
+        "hash": "b5863d42",
+        "encoded": "5.%20Create%20a%20collection%20(or%20let%20the%20app%20create%20it%20automatically)",
+        "prevChunkIds": []
+      },
+      "142": {
+        "chunkId": "2e434d",
+        "hash": "06fecb43",
+        "encoded": "###%203.%20Get%20OpenRouter%20API%20Key",
+        "prevChunkIds": []
+      },
+      "144": {
+        "chunkId": "2e434d",
+        "hash": "7a60239b",
+        "encoded": "1.%20Visit%20%5Bopenrouter.ai%5D(https://openrouter.ai)",
+        "prevChunkIds": []
+      },
+      "145": {
+        "chunkId": "2e434d",
+        "hash": "f97d4c3e",
+        "encoded": "2.%20Sign%20up%20and%20create%20an%20API%20key",
+        "prevChunkIds": []
+      },
+      "146": {
+        "chunkId": "2e434d",
+        "hash": "89e50f8d",
+        "encoded": "3.%20Add%20credits%20to%20your%20account%20(pay-as-you-go)",
+        "prevChunkIds": []
+      },
+      "148": {
+        "chunkId": "2e434d",
+        "hash": "8b3546ff",
+        "encoded": "##%20%F0%9F%9A%80%20Usage",
+        "prevChunkIds": []
+      },
+      "150": {
+        "chunkId": "2e434d",
+        "hash": "55d17687",
+        "encoded": "###%20Running%20the%20API%20Server",
+        "prevChunkIds": []
+      },
+      "152": {
+        "chunkId": "2e434d",
+        "hash": "4497b27b",
+        "encoded": "%60%60%60bash",
+        "prevChunkIds": []
+      },
+      "153": {
+        "chunkId": "2e434d",
+        "hash": "3b9f5545",
+        "encoded": "#%20Method%201:%20Using%20Uvicorn%20directly",
+        "prevChunkIds": []
+      },
+      "154": {
+        "chunkId": "2e434d",
+        "hash": "21f44692",
+        "encoded": "uvicorn%20langgraph_pdf_webcrawl_router_agent:app%20--host%200.0.0.0%20--port%208000%20--reload",
+        "prevChunkIds": []
+      },
+      "156": {
+        "chunkId": "2e434d",
+        "hash": "310130b3",
+        "encoded": "#%20Method%202:%20Using%20Python",
+        "prevChunkIds": []
+      },
+      "157": {
+        "chunkId": "2e434d",
+        "hash": "b001c2df",
+        "encoded": "python%20langgraph_pdf_webcrawl_router_agent.py",
+        "prevChunkIds": []
+      },
+      "158": {
+        "chunkId": "2e434d",
+        "hash": "26af124b",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "160": {
+        "chunkId": "2e434d",
+        "hash": "3b0578d3",
+        "encoded": "The%20server%20will%20start%20at%20%60http://localhost:8000%60",
+        "prevChunkIds": []
+      },
+      "162": {
+        "chunkId": "2e434d",
+        "hash": "4e16ded5",
+        "encoded": "**Access%20the%20API%20Documentation:**",
+        "prevChunkIds": []
+      },
+      "163": {
+        "chunkId": "2e434d",
+        "hash": "2bd6207b",
+        "encoded": "-%20Swagger%20UI:%20%60http://localhost:8000/docs%60",
+        "prevChunkIds": []
+      },
+      "164": {
+        "chunkId": "2e434d",
+        "hash": "2c71b2e6",
+        "encoded": "-%20ReDoc:%20%60http://localhost:8000/redoc%60",
+        "prevChunkIds": []
+      },
+      "166": {
+        "chunkId": "2e434d",
+        "hash": "5be25c75",
+        "encoded": "###%20Populating%20Sample%20Data",
+        "prevChunkIds": []
+      },
+      "168": {
+        "chunkId": "2e434d",
+        "hash": "ab1984df",
+        "encoded": "Before%20asking%20questions,%20populate%20AstraDB%20with%20sample%20documents:",
+        "prevChunkIds": []
+      },
+      "170": {
+        "chunkId": "2e434d",
+        "hash": "1a1bc718",
+        "encoded": "%60%60%60bash",
+        "prevChunkIds": []
+      },
+      "171": {
+        "chunkId": "2e434d",
+        "hash": "c02fe05a",
+        "encoded": "python%20populate_astradb.py",
+        "prevChunkIds": []
+      },
+      "172": {
+        "chunkId": "2e434d",
+        "hash": "afa07962",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "174": {
+        "chunkId": "2e434d",
+        "hash": "d3e890d9",
+        "encoded": "**Menu%20Options:**",
+        "prevChunkIds": []
+      },
+      "175": {
+        "chunkId": "2e434d",
+        "hash": "9fe5ef6b",
+        "encoded": "1.%20**Populate%20with%20sample%20documents**%20-%20Adds%206%20sample%20company%20documents",
+        "prevChunkIds": []
+      },
+      "176": {
+        "chunkId": "2e434d",
+        "hash": "48204f3a",
+        "encoded": "2.%20**Test%20retrieval**%20-%20Verify%20vector%20search%20is%20working",
+        "prevChunkIds": []
+      },
+      "177": {
+        "chunkId": "2e434d",
+        "hash": "54f6da82",
+        "encoded": "3.%20**Clear%20collection**%20-%20Delete%20all%20documents%20(use%20with%20caution!)",
+        "prevChunkIds": []
+      },
+      "178": {
+        "chunkId": "2e434d",
+        "hash": "5fa1d6b1",
+        "encoded": "4.%20**Exit**",
+        "prevChunkIds": []
+      },
+      "180": {
+        "chunkId": "2e434d",
+        "hash": "3c4f5fbc",
+        "encoded": "###%20API%20Endpoints",
+        "prevChunkIds": []
+      },
+      "182": {
+        "chunkId": "2e434d",
+        "hash": "7463be9e",
+        "encoded": "####%201.%20Upload%20PDF",
+        "prevChunkIds": []
+      },
+      "184": {
+        "chunkId": "2e434d",
+        "hash": "70d626d8",
+        "encoded": "**Endpoint:**%20%60POST%20/upload%60",
+        "prevChunkIds": []
+      },
+      "186": {
+        "chunkId": "2e434d",
+        "hash": "b0ea5d87",
+        "encoded": "%60%60%60bash",
+        "prevChunkIds": []
+      },
+      "187": {
+        "chunkId": "2e434d",
+        "hash": "853e595f",
+        "encoded": "curl%20-X%20POST%20%22http://localhost:8000/upload%22%20%5C",
+        "prevChunkIds": []
+      },
+      "188": {
+        "chunkId": "2e434d",
+        "hash": "df10a3ce",
+        "encoded": "-F%20%22file=@document.pdf%22%20%5C",
+        "prevChunkIds": []
+      },
+      "189": {
+        "chunkId": "2e434d",
+        "hash": "72f3f969",
+        "encoded": "-F%20%22chunk_size=1000%22%20%5C",
+        "prevChunkIds": []
+      },
+      "190": {
+        "chunkId": "2e434d",
+        "hash": "9cc7f258",
+        "encoded": "-F%20%22chunk_overlap=200%22",
+        "prevChunkIds": []
+      },
+      "191": {
+        "chunkId": "2e434d",
+        "hash": "b3e692da",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "193": {
+        "chunkId": "2e434d",
+        "hash": "1a938c93",
+        "encoded": "**Parameters:**",
+        "prevChunkIds": []
+      },
+      "194": {
+        "chunkId": "2e434d",
+        "hash": "06af4259",
+        "encoded": "-%20%60file%60%20(required):%20PDF%20file%20to%20upload",
+        "prevChunkIds": []
+      },
+      "195": {
+        "chunkId": "2e434d",
+        "hash": "358df331",
+        "encoded": "-%20%60chunk_size%60%20(optional):%20Max%20characters%20per%20chunk%20(default:%201000)",
+        "prevChunkIds": []
+      },
+      "196": {
+        "chunkId": "2e434d",
+        "hash": "03d0f674",
+        "encoded": "-%20%60chunk_overlap%60%20(optional):%20Character%20overlap%20between%20chunks%20(default:%20200)",
+        "prevChunkIds": []
+      },
+      "198": {
+        "chunkId": "2e434d",
+        "hash": "cdac5388",
+        "encoded": "**Response:**",
+        "prevChunkIds": []
+      },
+      "199": {
+        "chunkId": "2e434d",
+        "hash": "8e154167",
+        "encoded": "%60%60%60json",
+        "prevChunkIds": []
+      },
+      "200": {
+        "chunkId": "2e434d",
+        "hash": "946ab279",
+        "encoded": "%7B",
+        "prevChunkIds": []
+      },
+      "201": {
+        "chunkId": "2e434d",
+        "hash": "cd6d6053",
+        "encoded": "%22filename%22:%20%22document.pdf%22,",
+        "prevChunkIds": []
+      },
+      "202": {
+        "chunkId": "2e434d",
+        "hash": "ee262390",
+        "encoded": "%22file_sha256%22:%20%22abc123...%22,",
+        "prevChunkIds": []
+      },
+      "203": {
+        "chunkId": "2e434d",
+        "hash": "17d30f51",
+        "encoded": "%22total_pages%22:%2010,",
+        "prevChunkIds": []
+      },
+      "204": {
+        "chunkId": "2e434d",
+        "hash": "3ee288ca",
+        "encoded": "%22total_chunks%22:%2025,",
+        "prevChunkIds": []
+      },
+      "205": {
+        "chunkId": "2e434d",
+        "hash": "6200c528",
+        "encoded": "%22chunk_size%22:%201000,",
+        "prevChunkIds": []
+      },
+      "206": {
+        "chunkId": "2e434d",
+        "hash": "e7207240",
+        "encoded": "%22chunk_overlap%22:%20200,",
+        "prevChunkIds": []
+      },
+      "207": {
+        "chunkId": "2e434d",
+        "hash": "2cad0c85",
+        "encoded": "%22collection%22:%20%22langgraph_collection%22,",
+        "prevChunkIds": []
+      },
+      "208": {
+        "chunkId": "2e434d",
+        "hash": "e8655486",
+        "encoded": "%22ingested_at%22:%20%222024-01-15T10:30:00Z%22,",
+        "prevChunkIds": []
+      },
+      "209": {
+        "chunkId": "2e434d",
+        "hash": "086e3cd1",
+        "encoded": "%22already_existed%22:%20false",
+        "prevChunkIds": []
+      },
+      "210": {
+        "chunkId": "2e434d",
+        "hash": "6d1e7132",
+        "encoded": "%7D",
+        "prevChunkIds": []
+      },
+      "211": {
+        "chunkId": "2e434d",
+        "hash": "995d6e3c",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "213": {
+        "chunkId": "2e434d",
+        "hash": "e649cccf",
+        "encoded": "####%202.%20Ask%20Question",
+        "prevChunkIds": []
+      },
+      "215": {
+        "chunkId": "2e434d",
+        "hash": "60ad3c32",
+        "encoded": "**Endpoint:**%20%60POST%20/ask%60",
+        "prevChunkIds": []
+      },
+      "217": {
+        "chunkId": "2e434d",
+        "hash": "9307dd67",
+        "encoded": "%60%60%60bash",
+        "prevChunkIds": []
+      },
+      "218": {
+        "chunkId": "2e434d",
+        "hash": "10cefc40",
+        "encoded": "curl%20-X%20POST%20%22http://localhost:8000/ask%22%20%5C",
+        "prevChunkIds": []
+      },
+      "219": {
+        "chunkId": "2e434d",
+        "hash": "2bd8c2df",
+        "encoded": "-H%20%22Content-Type:%20application/json%22%20%5C",
+        "prevChunkIds": []
+      },
+      "220": {
+        "chunkId": "2e434d",
+        "hash": "fc56a003",
+        "encoded": "-d%20'%7B",
+        "prevChunkIds": []
+      },
+      "221": {
+        "chunkId": "2e434d",
+        "hash": "54e13b78",
+        "encoded": "%22question%22:%20%22What%20are%20the%20security%20policies?%22,",
+        "prevChunkIds": []
+      },
+      "222": {
+        "chunkId": "2e434d",
+        "hash": "8f52a14e",
+        "encoded": "%22top_k%22:%204,",
+        "prevChunkIds": []
+      },
+      "223": {
+        "chunkId": "2e434d",
+        "hash": "d0c441e9",
+        "encoded": "%22max_web_results%22:%205",
+        "prevChunkIds": []
+      },
+      "224": {
+        "chunkId": "2e434d",
+        "hash": "86e3aefe",
+        "encoded": "%7D'",
+        "prevChunkIds": []
+      },
+      "225": {
+        "chunkId": "2e434d",
+        "hash": "793b03c9",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "227": {
+        "chunkId": "2e434d",
+        "hash": "c8568cae",
+        "encoded": "**Request%20Body:**",
+        "prevChunkIds": []
+      },
+      "228": {
+        "chunkId": "2e434d",
+        "hash": "3ad16e5c",
+        "encoded": "%60%60%60json",
+        "prevChunkIds": []
+      },
+      "229": {
+        "chunkId": "2e434d",
+        "hash": "678510c4",
+        "encoded": "%7B",
+        "prevChunkIds": []
+      },
+      "230": {
+        "chunkId": "2e434d",
+        "hash": "4b64b357",
+        "encoded": "%22question%22:%20%22What%20are%20the%20latest%20advancements%20in%20quantum%20computing?%22,",
+        "prevChunkIds": []
+      },
+      "231": {
+        "chunkId": "2e434d",
+        "hash": "fae83f6f",
+        "encoded": "%22top_k%22:%204,",
+        "prevChunkIds": []
+      },
+      "232": {
+        "chunkId": "2e434d",
+        "hash": "96d5a40c",
+        "encoded": "%22max_web_results%22:%205",
+        "prevChunkIds": []
+      },
+      "233": {
+        "chunkId": "2e434d",
+        "hash": "c9592549",
+        "encoded": "%7D",
+        "prevChunkIds": []
+      },
+      "234": {
+        "chunkId": "2e434d",
+        "hash": "eeaec860",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "236": {
+        "chunkId": "2e434d",
+        "hash": "df042ca3",
+        "encoded": "**Response:**",
+        "prevChunkIds": []
+      },
+      "237": {
+        "chunkId": "2e434d",
+        "hash": "634a543c",
+        "encoded": "%60%60%60json",
+        "prevChunkIds": []
+      },
+      "238": {
+        "chunkId": "2e434d",
+        "hash": "af4accc7",
+        "encoded": "%7B",
+        "prevChunkIds": []
+      },
+      "239": {
+        "chunkId": "2e434d",
+        "hash": "dbefea80",
+        "encoded": "%22question%22:%20%22What%20are%20the%20security%20policies?%22,",
+        "prevChunkIds": []
+      },
+      "240": {
+        "chunkId": "2e434d",
+        "hash": "a8c48f35",
+        "encoded": "%22route_decision%22:%20%22ASTRADB%22,",
+        "prevChunkIds": []
+      },
+      "241": {
+        "chunkId": "2e434d",
+        "hash": "49f9f42e",
+        "encoded": "%22answer%22:%20%22According%20to%20the%20company%20security%20policy...%22,",
+        "prevChunkIds": []
+      },
+      "242": {
+        "chunkId": "2e434d",
+        "hash": "b1f84da2",
+        "encoded": "%22retrieved_documents%22:%20%5B",
+        "prevChunkIds": []
+      },
+      "243": {
+        "chunkId": "2e434d",
+        "hash": "90dec788",
+        "encoded": "%7B",
+        "prevChunkIds": []
+      },
+      "244": {
+        "chunkId": "2e434d",
+        "hash": "d3e27fa4",
+        "encoded": "%22rank%22:%201,",
+        "prevChunkIds": []
+      },
+      "245": {
+        "chunkId": "2e434d",
+        "hash": "763633f9",
+        "encoded": "%22source%22:%20%22AstraDB%20%7C%20security_policy.pdf%20p.1%22,",
+        "prevChunkIds": []
+      },
+      "246": {
+        "chunkId": "2e434d",
+        "hash": "f12fe737",
+        "encoded": "%22content%22:%20%22All%20employees%20must%20follow...%22,",
+        "prevChunkIds": []
+      },
+      "247": {
+        "chunkId": "2e434d",
+        "hash": "d723dbb0",
+        "encoded": "%22metadata%22:%20%7B%22page%22:%201,%20%22source%22:%20%22security_policy.pdf%22%7D",
+        "prevChunkIds": []
+      },
+      "248": {
+        "chunkId": "2e434d",
+        "hash": "fb99c7ae",
+        "encoded": "%7D",
+        "prevChunkIds": []
+      },
+      "249": {
+        "chunkId": "2e434d",
+        "hash": "de5d5608",
+        "encoded": "%5D,",
+        "prevChunkIds": []
+      },
+      "250": {
+        "chunkId": "2e434d",
+        "hash": "ed688366",
+        "encoded": "%22crawled_pages%22:%20%5B%5D,",
+        "prevChunkIds": []
+      },
+      "251": {
+        "chunkId": "2e434d",
+        "hash": "900da345",
+        "encoded": "%22duration_seconds%22:%202.45",
+        "prevChunkIds": []
+      },
+      "252": {
+        "chunkId": "2e434d",
+        "hash": "7ac490fc",
+        "encoded": "%7D",
+        "prevChunkIds": []
+      },
+      "253": {
+        "chunkId": "2e434d",
+        "hash": "3aedd391",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "255": {
+        "chunkId": "2e434d",
+        "hash": "fa045dae",
+        "encoded": "####%203.%20List%20Documents",
+        "prevChunkIds": []
+      },
+      "257": {
+        "chunkId": "2e434d",
+        "hash": "a6979f9b",
+        "encoded": "**Endpoint:**%20%60GET%20/documents%60",
+        "prevChunkIds": []
+      },
+      "259": {
+        "chunkId": "2e434d",
+        "hash": "e4b90302",
+        "encoded": "%60%60%60bash",
+        "prevChunkIds": []
+      },
+      "260": {
+        "chunkId": "2e434d",
+        "hash": "140ba50f",
+        "encoded": "curl%20%22http://localhost:8000/documents%22",
+        "prevChunkIds": []
+      },
+      "261": {
+        "chunkId": "2e434d",
+        "hash": "d17316a1",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "263": {
+        "chunkId": "2e434d",
+        "hash": "c8bcb5c3",
+        "encoded": "**Response:**",
+        "prevChunkIds": []
+      },
+      "264": {
+        "chunkId": "2e434d",
+        "hash": "e73776b1",
+        "encoded": "%60%60%60json",
+        "prevChunkIds": []
+      },
+      "265": {
+        "chunkId": "2e434d",
+        "hash": "5b7cdcfd",
+        "encoded": "%7B",
+        "prevChunkIds": []
+      },
+      "266": {
+        "chunkId": "2e434d",
+        "hash": "63ffd9ff",
+        "encoded": "%22total%22:%203,",
+        "prevChunkIds": []
+      },
+      "267": {
+        "chunkId": "2e434d",
+        "hash": "6e66abcf",
+        "encoded": "%22documents%22:%20%5B",
+        "prevChunkIds": []
+      },
+      "268": {
+        "chunkId": "2e434d",
+        "hash": "e569a9e4",
+        "encoded": "%7B",
+        "prevChunkIds": []
+      },
+      "269": {
+        "chunkId": "2e434d",
+        "hash": "5d65868e",
+        "encoded": "%22filename%22:%20%22security_policy.pdf%22,",
+        "prevChunkIds": []
+      },
+      "270": {
+        "chunkId": "2e434d",
+        "hash": "ba04db12",
+        "encoded": "%22file_sha256%22:%20%22abc123...%22,",
+        "prevChunkIds": []
+      },
+      "271": {
+        "chunkId": "2e434d",
+        "hash": "f254719f",
+        "encoded": "%22total_pages%22:%205,",
+        "prevChunkIds": []
+      },
+      "272": {
+        "chunkId": "2e434d",
+        "hash": "2e615305",
+        "encoded": "%22total_chunks%22:%2012,",
+        "prevChunkIds": []
+      },
+      "273": {
+        "chunkId": "2e434d",
+        "hash": "60764673",
+        "encoded": "%22ingested_at%22:%20%222024-01-15T10:30:00Z%22",
+        "prevChunkIds": []
+      },
+      "274": {
+        "chunkId": "2e434d",
+        "hash": "2eb2d005",
+        "encoded": "%7D",
+        "prevChunkIds": []
+      },
+      "275": {
+        "chunkId": "2e434d",
+        "hash": "f9eaf61b",
+        "encoded": "%5D",
+        "prevChunkIds": []
+      },
+      "276": {
+        "chunkId": "2e434d",
+        "hash": "a225615e",
+        "encoded": "%7D",
+        "prevChunkIds": []
+      },
+      "277": {
+        "chunkId": "2e434d",
+        "hash": "42c31215",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "279": {
+        "chunkId": "2e434d",
+        "hash": "6862bd29",
+        "encoded": "####%204.%20Health%20Check",
+        "prevChunkIds": []
+      },
+      "281": {
+        "chunkId": "2e434d",
+        "hash": "a7e2e39a",
+        "encoded": "**Endpoint:**%20%60GET%20/health%60",
+        "prevChunkIds": []
+      },
+      "283": {
+        "chunkId": "2e434d",
+        "hash": "155d92e9",
+        "encoded": "%60%60%60bash",
+        "prevChunkIds": []
+      },
+      "284": {
+        "chunkId": "2e434d",
+        "hash": "2937ad66",
+        "encoded": "curl%20%22http://localhost:8000/health%22",
+        "prevChunkIds": []
+      },
+      "285": {
+        "chunkId": "2e434d",
+        "hash": "49992ac4",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "287": {
+        "chunkId": "2e434d",
+        "hash": "5ddd414f",
+        "encoded": "**Response:**",
+        "prevChunkIds": []
+      },
+      "288": {
+        "chunkId": "2e434d",
+        "hash": "baba08cf",
+        "encoded": "%60%60%60json",
+        "prevChunkIds": []
+      },
+      "289": {
+        "chunkId": "2e434d",
+        "hash": "2f9b7401",
+        "encoded": "%7B",
+        "prevChunkIds": []
+      },
+      "290": {
+        "chunkId": "2e434d",
+        "hash": "0cf4913a",
+        "encoded": "%22status%22:%20%22ok%22,",
+        "prevChunkIds": []
+      },
+      "291": {
+        "chunkId": "2e434d",
+        "hash": "ce036fd2",
+        "encoded": "%22llm_model%22:%20%22qwen/qwen3-235b-a22b%22,",
+        "prevChunkIds": []
+      },
+      "292": {
+        "chunkId": "2e434d",
+        "hash": "85e57d5a",
+        "encoded": "%22embedding_model%22:%20%22qwen/qwen3-embedding-8b%22,",
+        "prevChunkIds": []
+      },
+      "293": {
+        "chunkId": "2e434d",
+        "hash": "4a86ef61",
+        "encoded": "%22astradb_collection%22:%20%22langgraph_collection%22,",
+        "prevChunkIds": []
+      },
+      "294": {
+        "chunkId": "2e434d",
+        "hash": "c0165f57",
+        "encoded": "%22ingested_documents%22:%203",
+        "prevChunkIds": []
+      },
+      "295": {
+        "chunkId": "2e434d",
+        "hash": "522d2419",
+        "encoded": "%7D",
+        "prevChunkIds": []
+      },
+      "296": {
+        "chunkId": "2e434d",
+        "hash": "3a349f9f",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "298": {
+        "chunkId": "2e434d",
+        "hash": "542a9b49",
+        "encoded": "##%20%F0%9F%8F%97%EF%B8%8F%20Architecture",
+        "prevChunkIds": []
+      },
+      "300": {
+        "chunkId": "2e434d",
+        "hash": "37de4045",
+        "encoded": "###%20LangGraph%20State%20Machine",
+        "prevChunkIds": []
+      },
+      "302": {
+        "chunkId": "2e434d",
+        "hash": "cc7d2f6e",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "303": {
+        "chunkId": "2e434d",
+        "hash": "2b98e002",
+        "encoded": "%E2%94%8C%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%90",
+        "prevChunkIds": []
+      },
+      "304": {
+        "chunkId": "2e434d",
+        "hash": "e5cc83dd",
+        "encoded": "%E2%94%82%20%20START%20%20%20%E2%94%82",
+        "prevChunkIds": []
+      },
+      "305": {
+        "chunkId": "2e434d",
+        "hash": "4fafa7e5",
+        "encoded": "%E2%94%94%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%AC%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%98",
+        "prevChunkIds": []
+      },
+      "306": {
+        "chunkId": "2e434d",
+        "hash": "6e6e43c4",
+        "encoded": "%E2%94%82",
+        "prevChunkIds": []
+      },
+      "307": {
+        "chunkId": "2e434d",
+        "hash": "ed9c303d",
+        "encoded": "%E2%96%BC",
+        "prevChunkIds": []
+      },
+      "308": {
+        "chunkId": "2e434d",
+        "hash": "1ad7915c",
+        "encoded": "%E2%94%8C%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%90",
+        "prevChunkIds": []
+      },
+      "309": {
+        "chunkId": "2e434d",
+        "hash": "5337aa5c",
+        "encoded": "%E2%94%82%20%20%20ROUTER%20%20%20%20%20%E2%94%82%20%E2%97%84%E2%94%80%E2%94%80%E2%94%80%20Analyzes%20question%20+%20available%20documents",
+        "prevChunkIds": []
+      },
+      "310": {
+        "chunkId": "2e434d",
+        "hash": "eb9bf377",
+        "encoded": "%E2%94%82%20%20%20NODE%20%20%20%20%20%20%20%E2%94%82",
+        "prevChunkIds": []
+      },
+      "311": {
+        "chunkId": "2e434d",
+        "hash": "2baa261b",
+        "encoded": "%E2%94%94%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%AC%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%98",
+        "prevChunkIds": []
+      },
+      "312": {
+        "chunkId": "2e434d",
+        "hash": "981bf6a0",
+        "encoded": "%E2%94%82",
+        "prevChunkIds": []
+      },
+      "313": {
+        "chunkId": "2e434d",
+        "hash": "bef6dd99",
+        "encoded": "%E2%94%9C%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%AC%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%90",
+        "prevChunkIds": []
+      },
+      "314": {
+        "chunkId": "2e434d",
+        "hash": "d2e0a4d6",
+        "encoded": "%E2%94%82%20%20%20%20%20%20%20%20%20%20%20%20%20%E2%94%82%20%20%20%20%20%20%20%20%20%20%20%20%20%20%E2%94%82",
+        "prevChunkIds": []
+      },
+      "315": {
+        "chunkId": "2e434d",
+        "hash": "21acf3fd",
+        "encoded": "%E2%96%BC%20%20%20%20%20%20%20%20%20%20%20%20%20%E2%96%BC%20%20%20%20%20%20%20%20%20%20%20%20%20%20%E2%96%BC",
+        "prevChunkIds": []
+      },
+      "316": {
+        "chunkId": "2e434d",
+        "hash": "fd8a4268",
+        "encoded": "ASTRADB%20%20%20%20%20%20WEB_CRAWL%20%20%20%20%20%20%20(fallback)",
+        "prevChunkIds": []
+      },
+      "317": {
+        "chunkId": "2e434d",
+        "hash": "11aefeb6",
+        "encoded": "RETRIEVAL%20%20%20%20RETRIEVAL",
+        "prevChunkIds": []
+      },
+      "318": {
+        "chunkId": "2e434d",
+        "hash": "3f0fba2b",
+        "encoded": "%E2%94%82%20%20%20%20%20%20%20%20%20%20%20%20%20%E2%94%82",
+        "prevChunkIds": []
+      },
+      "319": {
+        "chunkId": "2e434d",
+        "hash": "581ec318",
+        "encoded": "%E2%94%94%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%AC%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%98",
+        "prevChunkIds": []
+      },
+      "320": {
+        "chunkId": "2e434d",
+        "hash": "9ee7f401",
+        "encoded": "%E2%94%82",
+        "prevChunkIds": []
+      },
+      "321": {
+        "chunkId": "2e434d",
+        "hash": "63338e0c",
+        "encoded": "%E2%96%BC",
+        "prevChunkIds": []
+      },
+      "322": {
+        "chunkId": "2e434d",
+        "hash": "4b4d0d29",
+        "encoded": "%E2%94%8C%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%90",
+        "prevChunkIds": []
+      },
+      "323": {
+        "chunkId": "2e434d",
+        "hash": "84786c19",
+        "encoded": "%E2%94%82%20%20RESPONSE%20%20%20%20%E2%94%82",
+        "prevChunkIds": []
+      },
+      "324": {
+        "chunkId": "2e434d",
+        "hash": "076a30af",
+        "encoded": "%E2%94%82%20%20GENERATOR%20%20%20%E2%94%82",
+        "prevChunkIds": []
+      },
+      "325": {
+        "chunkId": "2e434d",
+        "hash": "0f6a4c5f",
+        "encoded": "%E2%94%94%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%AC%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%98",
+        "prevChunkIds": []
+      },
+      "326": {
+        "chunkId": "2e434d",
+        "hash": "22469c3d",
+        "encoded": "%E2%94%82",
+        "prevChunkIds": []
+      },
+      "327": {
+        "chunkId": "2e434d",
+        "hash": "4b4fa981",
+        "encoded": "%E2%96%BC",
+        "prevChunkIds": []
+      },
+      "328": {
+        "chunkId": "2e434d",
+        "hash": "bb61b19f",
+        "encoded": "%E2%94%8C%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%90",
+        "prevChunkIds": []
+      },
+      "329": {
+        "chunkId": "2e434d",
+        "hash": "ca5cbeb8",
+        "encoded": "%E2%94%82%20%20END%20%20%E2%94%82",
+        "prevChunkIds": []
+      },
+      "330": {
+        "chunkId": "2e434d",
+        "hash": "e5289c22",
+        "encoded": "%E2%94%94%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%98",
+        "prevChunkIds": []
+      },
+      "331": {
+        "chunkId": "2e434d",
+        "hash": "efd0a93e",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "333": {
+        "chunkId": "2e434d",
+        "hash": "8ff6d2bc",
+        "encoded": "###%20Routing%20Logic",
+        "prevChunkIds": []
+      },
+      "335": {
+        "chunkId": "2e434d",
+        "hash": "0922c92d",
+        "encoded": "**ASTRADB%20Route:**",
+        "prevChunkIds": []
+      },
+      "336": {
+        "chunkId": "2e434d",
+        "hash": "418f1359",
+        "encoded": "-%20Question%20contains%20domain-specific%20terms",
+        "prevChunkIds": []
+      },
+      "337": {
+        "chunkId": "2e434d",
+        "hash": "8ce1b3d4",
+        "encoded": "-%20Proper%20nouns/names%20that%20could%20be%20in%20documents",
+        "prevChunkIds": []
+      },
+      "338": {
+        "chunkId": "2e434d",
+        "hash": "ff8ebafb",
+        "encoded": "-%20Single-word%20queries%20when%20documents%20exist",
+        "prevChunkIds": []
+      },
+      "339": {
+        "chunkId": "2e434d",
+        "hash": "90a14a1a",
+        "encoded": "-%20Not%20time-sensitive",
+        "prevChunkIds": []
+      },
+      "341": {
+        "chunkId": "2e434d",
+        "hash": "3264129d",
+        "encoded": "**WEB_CRAWL%20Route:**",
+        "prevChunkIds": []
+      },
+      "342": {
+        "chunkId": "2e434d",
+        "hash": "46687d59",
+        "encoded": "-%20Time-sensitive%20queries%20(%22latest%22,%20%22recent%22,%20%22current%22)",
+        "prevChunkIds": []
+      },
+      "343": {
+        "chunkId": "2e434d",
+        "hash": "fccf1d54",
+        "encoded": "-%20General%20knowledge%20questions",
+        "prevChunkIds": []
+      },
+      "344": {
+        "chunkId": "2e434d",
+        "hash": "3f810857",
+        "encoded": "-%20No%20documents%20uploaded",
+        "prevChunkIds": []
+      },
+      "345": {
+        "chunkId": "2e434d",
+        "hash": "56093bd6",
+        "encoded": "-%20Terms%20unlikely%20to%20be%20in%20uploaded%20docs",
+        "prevChunkIds": []
+      },
+      "347": {
+        "chunkId": "2e434d",
+        "hash": "7c181a03",
+        "encoded": "###%20Data%20Flow",
+        "prevChunkIds": []
+      },
+      "349": {
+        "chunkId": "2e434d",
+        "hash": "c5a5af66",
+        "encoded": "1.%20**PDF%20Upload**%20%E2%86%92%20Text%20Extraction%20%E2%86%92%20Chunking%20%E2%86%92%20Embedding%20%E2%86%92%20AstraDB%20Storage",
+        "prevChunkIds": []
+      },
+      "350": {
+        "chunkId": "2e434d",
+        "hash": "850f7886",
+        "encoded": "2.%20**Question**%20%E2%86%92%20Router%20%E2%86%92%20Retrieval%20(AstraDB%20OR%20Web)%20%E2%86%92%20LLM%20Generation%20%E2%86%92%20Response",
+        "prevChunkIds": []
+      },
+      "351": {
+        "chunkId": "2e434d",
+        "hash": "01fafc57",
+        "encoded": "3.%20**Web%20Crawl**%20%E2%86%92%20DuckDuckGo%20Search%20%E2%86%92%20Page%20Fetch%20%E2%86%92%20HTML%20Cleaning%20%E2%86%92%20Context%20Assembly",
+        "prevChunkIds": []
+      },
+      "353": {
+        "chunkId": "2e434d",
+        "hash": "2a422b7c",
+        "encoded": "##%20%F0%9F%94%A9%20Configuration",
+        "prevChunkIds": []
+      },
+      "355": {
+        "chunkId": "2e434d",
+        "hash": "d44c0055",
+        "encoded": "###%20config.py%20-%20Shared%20Configuration",
+        "prevChunkIds": []
+      },
+      "357": {
+        "chunkId": "2e434d",
+        "hash": "7aba6fb5",
+        "encoded": "**Key%20Functions:**",
+        "prevChunkIds": []
+      },
+      "358": {
+        "chunkId": "2e434d",
+        "hash": "424a5fca",
+        "encoded": "-%20%60create_embeddings()%60%20-%20OpenRouter%20embeddings%20with%20raw%20string%20input",
+        "prevChunkIds": []
+      },
+      "359": {
+        "chunkId": "2e434d",
+        "hash": "9fc7d674",
+        "encoded": "-%20%60create_llm()%60%20-%20Chat%20model%20initialization%20(Qwen%20by%20default)",
+        "prevChunkIds": []
+      },
+      "360": {
+        "chunkId": "2e434d",
+        "hash": "ab666c3d",
+        "encoded": "-%20%60create_vector_store()%60%20-%20AstraDB%20connection%20with%20retry%20logic",
+        "prevChunkIds": []
+      },
+      "361": {
+        "chunkId": "2e434d",
+        "hash": "fa1401ec",
+        "encoded": "-%20%60validate_astra_config()%60%20-%20DNS%20and%20credential%20validation",
+        "prevChunkIds": []
+      },
+      "363": {
+        "chunkId": "2e434d",
+        "hash": "83fb36a8",
+        "encoded": "**Important%20Settings:**",
+        "prevChunkIds": []
+      },
+      "364": {
+        "chunkId": "2e434d",
+        "hash": "25632cc2",
+        "encoded": "%60%60%60python",
+        "prevChunkIds": []
+      },
+      "365": {
+        "chunkId": "2e434d",
+        "hash": "34d1fdf1",
+        "encoded": "#%20Embedding%20Configuration",
+        "prevChunkIds": []
+      },
+      "366": {
+        "chunkId": "2e434d",
+        "hash": "31426cd4",
+        "encoded": "check_embedding_ctx_length=False%20%20#%20Disable%20tokenization%20for%20OpenRouter",
+        "prevChunkIds": []
+      },
+      "367": {
+        "chunkId": "2e434d",
+        "hash": "30b8b43f",
+        "encoded": "encoding_format=%22float%22%20%20%20%20%20%20%20%20%20%20%20#%20String%20input%20format",
+        "prevChunkIds": []
+      },
+      "368": {
+        "chunkId": "2e434d",
+        "hash": "42599bcb",
+        "encoded": "chunk_size=1%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20#%20Process%20one%20text%20at%20a%20time",
+        "prevChunkIds": []
+      },
+      "370": {
+        "chunkId": "2e434d",
+        "hash": "59ef5bd8",
+        "encoded": "#%20LLM%20Configuration",
+        "prevChunkIds": []
+      },
+      "371": {
+        "chunkId": "2e434d",
+        "hash": "627f4745",
+        "encoded": "model=%22qwen/qwen3-235b-a22b%22%20%20%20%20%20%20#%20235B%20parameter%20model",
+        "prevChunkIds": []
+      },
+      "372": {
+        "chunkId": "2e434d",
+        "hash": "ded822da",
+        "encoded": "temperature=0%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20#%20Deterministic%20responses",
+        "prevChunkIds": []
+      },
+      "373": {
+        "chunkId": "2e434d",
+        "hash": "cccd948b",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "375": {
+        "chunkId": "2e434d",
+        "hash": "a2fa0da6",
+        "encoded": "###%20Web%20Crawl%20Constants",
+        "prevChunkIds": []
+      },
+      "377": {
+        "chunkId": "2e434d",
+        "hash": "348696ac",
+        "encoded": "%60%60%60python",
+        "prevChunkIds": []
+      },
+      "378": {
+        "chunkId": "2e434d",
+        "hash": "6b19cab8",
+        "encoded": "WEB_SEARCH_MAX_RESULTS%20=%205%20%20%20%20%20%20%20%20#%20Number%20of%20URLs%20to%20crawl",
+        "prevChunkIds": []
+      },
+      "379": {
+        "chunkId": "2e434d",
+        "hash": "9cd1ab39",
+        "encoded": "WEB_PAGE_MAX_CHARS%20=%204000%20%20%20%20%20%20%20%20%20#%20Max%20chars%20per%20page",
+        "prevChunkIds": []
+      },
+      "380": {
+        "chunkId": "2e434d",
+        "hash": "802291a5",
+        "encoded": "HTTP_TIMEOUT%20=%2010%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20#%20Request%20timeout%20(seconds)",
+        "prevChunkIds": []
+      },
+      "382": {
+        "chunkId": "2e434d",
+        "hash": "3475aaae",
+        "encoded": "BLOCKED_DOMAINS%20=%20%7B",
+        "prevChunkIds": []
+      },
+      "383": {
+        "chunkId": "2e434d",
+        "hash": "b4168ad7",
+        "encoded": "%22youtube.com%22,%20%22twitter.com%22,%20%22instagram.com%22,",
+        "prevChunkIds": []
+      },
+      "384": {
+        "chunkId": "2e434d",
+        "hash": "b0aa5f9e",
+        "encoded": "%22facebook.com%22,%20%22tiktok.com%22,%20%22linkedin.com%22,%20%22reddit.com%22",
+        "prevChunkIds": []
+      },
+      "385": {
+        "chunkId": "2e434d",
+        "hash": "8de95e45",
+        "encoded": "%7D",
+        "prevChunkIds": []
+      },
+      "386": {
+        "chunkId": "2e434d",
+        "hash": "121fa8f0",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "388": {
+        "chunkId": "2e434d",
+        "hash": "4a050029",
+        "encoded": "##%20%F0%9F%90%9B%20Troubleshooting",
+        "prevChunkIds": []
+      },
+      "390": {
+        "chunkId": "2e434d",
+        "hash": "aabdf4f9",
+        "encoded": "###%20Common%20Issues",
+        "prevChunkIds": []
+      },
+      "392": {
+        "chunkId": "2e434d",
+        "hash": "6726252c",
+        "encoded": "####%201.%20ModuleNotFoundError:%20No%20module%20named%20'ddgs'",
+        "prevChunkIds": []
+      },
+      "394": {
+        "chunkId": "2e434d",
+        "hash": "a740d36d",
+        "encoded": "**Problem:**%20Import%20statement%20uses%20wrong%20module%20name",
+        "prevChunkIds": []
+      },
+      "396": {
+        "chunkId": "2e434d",
+        "hash": "108fd327",
+        "encoded": "**Solution:**%20The%20package%20is%20%60duckduckgo_search%60%20not%20%60ddgs%60",
+        "prevChunkIds": []
+      },
+      "397": {
+        "chunkId": "2e434d",
+        "hash": "c6741144",
+        "encoded": "%60%60%60python",
+        "prevChunkIds": []
+      },
+      "398": {
+        "chunkId": "2e434d",
+        "hash": "09e07166",
+        "encoded": "#%20Correct",
+        "prevChunkIds": []
+      },
+      "399": {
+        "chunkId": "2e434d",
+        "hash": "3c487ff9",
+        "encoded": "from%20duckduckgo_search%20import%20DDGS",
+        "prevChunkIds": []
+      },
+      "401": {
+        "chunkId": "2e434d",
+        "hash": "2da4b314",
+        "encoded": "#%20Incorrect",
+        "prevChunkIds": []
+      },
+      "402": {
+        "chunkId": "2e434d",
+        "hash": "a2463018",
+        "encoded": "from%20ddgs%20import%20DDGS",
+        "prevChunkIds": []
+      },
+      "403": {
+        "chunkId": "2e434d",
+        "hash": "74c153a4",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "405": {
+        "chunkId": "2e434d",
+        "hash": "4c616b70",
+        "encoded": "####%202.%20OpenRouter%20422%20Error:%20%22Input%20should%20be%20a%20valid%20string%22",
+        "prevChunkIds": []
+      },
+      "407": {
+        "chunkId": "2e434d",
+        "hash": "3cf3486f",
+        "encoded": "**Problem:**%20Tiktoken%20is%20sending%20token%20IDs%20instead%20of%20raw%20strings",
+        "prevChunkIds": []
+      },
+      "409": {
+        "chunkId": "2e434d",
+        "hash": "3e55ee1c",
+        "encoded": "**Solution:**%20Already%20fixed%20in%20config.py%20with:",
+        "prevChunkIds": []
+      },
+      "410": {
+        "chunkId": "2e434d",
+        "hash": "571cdeb8",
+        "encoded": "%60%60%60python",
+        "prevChunkIds": []
+      },
+      "411": {
+        "chunkId": "2e434d",
+        "hash": "6de7b576",
+        "encoded": "check_embedding_ctx_length=False%20%20#%20Disables%20tokenization",
+        "prevChunkIds": []
+      },
+      "412": {
+        "chunkId": "2e434d",
+        "hash": "ddfc3373",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "414": {
+        "chunkId": "2e434d",
+        "hash": "94e8598d",
+        "encoded": "####%203.%20AstraDB%20400%20Error:%20Invalid%20keyspace",
+        "prevChunkIds": []
+      },
+      "416": {
+        "chunkId": "2e434d",
+        "hash": "40b0ce17",
+        "encoded": "**Problem:**%20%60default_keyspace%60%20doesn't%20exist%20in%20your%20database",
+        "prevChunkIds": []
+      },
+      "418": {
+        "chunkId": "2e434d",
+        "hash": "7cb4fa99",
+        "encoded": "**Solution:**",
+        "prevChunkIds": []
+      },
+      "419": {
+        "chunkId": "2e434d",
+        "hash": "b68534dc",
+        "encoded": "-%20**Option%201:**%20Omit%20%60ASTRA_DB_KEYSPACE%60%20from%20.env%20(uses%20AstraDB%20default)",
+        "prevChunkIds": []
+      },
+      "420": {
+        "chunkId": "2e434d",
+        "hash": "6eb42271",
+        "encoded": "-%20**Option%202:**%20Find%20actual%20keyspace%20name%20in%20AstraDB%20console%20and%20set%20it",
+        "prevChunkIds": []
+      },
+      "422": {
+        "chunkId": "2e434d",
+        "hash": "c6539fd0",
+        "encoded": "####%204.%20DNS%20Resolution%20Failed",
+        "prevChunkIds": []
+      },
+      "424": {
+        "chunkId": "2e434d",
+        "hash": "9a6c4434",
+        "encoded": "**Problem:**%20Cannot%20connect%20to%20AstraDB%20endpoint",
+        "prevChunkIds": []
+      },
+      "426": {
+        "chunkId": "2e434d",
+        "hash": "78d514c9",
+        "encoded": "**Solutions:**",
+        "prevChunkIds": []
+      },
+      "427": {
+        "chunkId": "2e434d",
+        "hash": "e91bbbd6",
+        "encoded": "-%20Check%20%60ASTRA_DB_API_ENDPOINT%60%20in%20.env",
+        "prevChunkIds": []
+      },
+      "428": {
+        "chunkId": "2e434d",
+        "hash": "265867c0",
+        "encoded": "-%20Verify%20database%20is%20active%20(not%20hibernated)",
+        "prevChunkIds": []
+      },
+      "429": {
+        "chunkId": "2e434d",
+        "hash": "9014c17a",
+        "encoded": "-%20Try%20%60nslookup%20%3Cyour-astra-hostname%3E%60",
+        "prevChunkIds": []
+      },
+      "430": {
+        "chunkId": "2e434d",
+        "hash": "c9d5a4ce",
+        "encoded": "-%20Check%20VPN/firewall%20settings",
+        "prevChunkIds": []
+      },
+      "432": {
+        "chunkId": "2e434d",
+        "hash": "8ebbc04b",
+        "encoded": "####%205.%20Quota%20Exceeded",
+        "prevChunkIds": []
+      },
+      "434": {
+        "chunkId": "2e434d",
+        "hash": "1cdef0d1",
+        "encoded": "**Problem:**%20OpenRouter%20API%20rate%20limit%20or%20credit%20exhaustion",
+        "prevChunkIds": []
+      },
+      "436": {
+        "chunkId": "2e434d",
+        "hash": "3de42a88",
+        "encoded": "**Solutions:**",
+        "prevChunkIds": []
+      },
+      "437": {
+        "chunkId": "2e434d",
+        "hash": "7a80c3bc",
+        "encoded": "-%20Add%20credits%20to%20OpenRouter%20account",
+        "prevChunkIds": []
+      },
+      "438": {
+        "chunkId": "2e434d",
+        "hash": "86c9b11f",
+        "encoded": "-%20Check%20usage%20at%20openrouter.ai/activity",
+        "prevChunkIds": []
+      },
+      "439": {
+        "chunkId": "2e434d",
+        "hash": "a4dce8ec",
+        "encoded": "-%20Reduce%20%60chunk_size%60%20or%20%60max_web_results%60",
+        "prevChunkIds": []
+      },
+      "441": {
+        "chunkId": "2e434d",
+        "hash": "e7cc31ce",
+        "encoded": "###%20Debug%20Mode",
+        "prevChunkIds": []
+      },
+      "443": {
+        "chunkId": "2e434d",
+        "hash": "1f55bbcf",
+        "encoded": "Enable%20detailed%20logging:",
+        "prevChunkIds": []
+      },
+      "444": {
+        "chunkId": "2e434d",
+        "hash": "312a9ee7",
+        "encoded": "%60%60%60python",
+        "prevChunkIds": []
+      },
+      "445": {
+        "chunkId": "2e434d",
+        "hash": "c83f8dcd",
+        "encoded": "import%20logging",
+        "prevChunkIds": []
+      },
+      "446": {
+        "chunkId": "2e434d",
+        "hash": "01554f9a",
+        "encoded": "logging.basicConfig(level=logging.DEBUG)",
+        "prevChunkIds": []
+      },
+      "447": {
+        "chunkId": "2e434d",
+        "hash": "a98a1c3c",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "449": {
+        "chunkId": "2e434d",
+        "hash": "db342ad9",
+        "encoded": "##%20%F0%9F%93%81%20Project%20Structure",
+        "prevChunkIds": []
+      },
+      "451": {
+        "chunkId": "2e434d",
+        "hash": "6e65c57f",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "452": {
+        "chunkId": "2e434d",
+        "hash": "25e3d438",
+        "encoded": "agents_deploy/",
+        "prevChunkIds": []
+      },
+      "453": {
+        "chunkId": "2e434d",
+        "hash": "beb76680",
+        "encoded": "%E2%94%82",
+        "prevChunkIds": []
+      },
+      "454": {
+        "chunkId": "2e434d",
+        "hash": "31e3f630",
+        "encoded": "%E2%94%9C%E2%94%80%E2%94%80%20.env%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20#%20Environment%20variables%20(not%20in%20git)",
+        "prevChunkIds": []
+      },
+      "455": {
+        "chunkId": "2e434d",
+        "hash": "3f7159b4",
+        "encoded": "%E2%94%9C%E2%94%80%E2%94%80%20requirements.txt%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20#%20Python%20dependencies",
+        "prevChunkIds": []
+      },
+      "456": {
+        "chunkId": "2e434d",
+        "hash": "1ee86b95",
+        "encoded": "%E2%94%82",
+        "prevChunkIds": []
+      },
+      "457": {
+        "chunkId": "2e434d",
+        "hash": "24023a27",
+        "encoded": "%E2%94%9C%E2%94%80%E2%94%80%20config.py%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20#%20Shared%20configuration%20and%20factories",
+        "prevChunkIds": []
+      },
+      "458": {
+        "chunkId": "2e434d",
+        "hash": "ee9c1e2f",
+        "encoded": "%E2%94%82%20%20%20%E2%94%9C%E2%94%80%E2%94%80%20create_embeddings()%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20#%20OpenRouter%20embeddings%20setup",
+        "prevChunkIds": []
+      },
+      "459": {
+        "chunkId": "2e434d",
+        "hash": "172cca48",
+        "encoded": "%E2%94%82%20%20%20%E2%94%9C%E2%94%80%E2%94%80%20create_llm()%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20#%20Chat%20model%20initialization",
+        "prevChunkIds": []
+      },
+      "460": {
+        "chunkId": "2e434d",
+        "hash": "d1c1ac33",
+        "encoded": "%E2%94%82%20%20%20%E2%94%9C%E2%94%80%E2%94%80%20create_vector_store()%20%20%20%20%20%20%20%20%20%20%20%20%20%20#%20AstraDB%20connection",
+        "prevChunkIds": []
+      },
+      "461": {
+        "chunkId": "2e434d",
+        "hash": "c821b15b",
+        "encoded": "%E2%94%82%20%20%20%E2%94%94%E2%94%80%E2%94%80%20validate_astra_config()%20%20%20%20%20%20%20%20%20%20%20%20#%20Config%20validation",
+        "prevChunkIds": []
+      },
+      "462": {
+        "chunkId": "2e434d",
+        "hash": "9123021c",
+        "encoded": "%E2%94%82",
+        "prevChunkIds": []
+      },
+      "463": {
+        "chunkId": "2e434d",
+        "hash": "dcabea36",
+        "encoded": "%E2%94%9C%E2%94%80%E2%94%80%20langgraph_pdf_webcrawl_router_agent.py%20#%20Main%20FastAPI%20application",
+        "prevChunkIds": []
+      },
+      "464": {
+        "chunkId": "2e434d",
+        "hash": "f120dcb0",
+        "encoded": "%E2%94%82%20%20%20%E2%94%9C%E2%94%80%E2%94%80%20FastAPI%20app%20initialization",
+        "prevChunkIds": []
+      },
+      "465": {
+        "chunkId": "2e434d",
+        "hash": "0b8ad4df",
+        "encoded": "%E2%94%82%20%20%20%E2%94%9C%E2%94%80%E2%94%80%20LangGraph%20state%20machine",
+        "prevChunkIds": []
+      },
+      "466": {
+        "chunkId": "2e434d",
+        "hash": "7c291878",
+        "encoded": "%E2%94%82%20%20%20%E2%94%9C%E2%94%80%E2%94%80%20Router%20node%20(ASTRADB%20vs%20WEB_CRAWL)",
+        "prevChunkIds": []
+      },
+      "467": {
+        "chunkId": "2e434d",
+        "hash": "5f48eda4",
+        "encoded": "%E2%94%82%20%20%20%E2%94%9C%E2%94%80%E2%94%80%20AstraDB%20retrieval%20node",
+        "prevChunkIds": []
+      },
+      "468": {
+        "chunkId": "2e434d",
+        "hash": "958f4a72",
+        "encoded": "%E2%94%82%20%20%20%E2%94%9C%E2%94%80%E2%94%80%20Web%20crawl%20retrieval%20node",
+        "prevChunkIds": []
+      },
+      "469": {
+        "chunkId": "2e434d",
+        "hash": "25923d0f",
+        "encoded": "%E2%94%82%20%20%20%E2%94%9C%E2%94%80%E2%94%80%20Response%20generator%20node",
+        "prevChunkIds": []
+      },
+      "470": {
+        "chunkId": "2e434d",
+        "hash": "763b7347",
+        "encoded": "%E2%94%82%20%20%20%E2%94%94%E2%94%80%E2%94%80%20API%20endpoints%20(/upload,%20/ask,%20/documents,%20/health)",
+        "prevChunkIds": []
+      },
+      "471": {
+        "chunkId": "2e434d",
+        "hash": "05280f8d",
+        "encoded": "%E2%94%82",
+        "prevChunkIds": []
+      },
+      "472": {
+        "chunkId": "2e434d",
+        "hash": "03f163e6",
+        "encoded": "%E2%94%9C%E2%94%80%E2%94%80%20populate_astradb.py%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20#%20Helper%20script%20for%20sample%20data",
+        "prevChunkIds": []
+      },
+      "473": {
+        "chunkId": "2e434d",
+        "hash": "43b70caf",
+        "encoded": "%E2%94%82%20%20%20%E2%94%9C%E2%94%80%E2%94%80%20Sample%20document%20templates",
+        "prevChunkIds": []
+      },
+      "474": {
+        "chunkId": "2e434d",
+        "hash": "c8fdcd94",
+        "encoded": "%E2%94%82%20%20%20%E2%94%9C%E2%94%80%E2%94%80%20Batch%20ingestion%20logic",
+        "prevChunkIds": []
+      },
+      "475": {
+        "chunkId": "2e434d",
+        "hash": "2e83abd3",
+        "encoded": "%E2%94%82%20%20%20%E2%94%9C%E2%94%80%E2%94%80%20Test%20retrieval%20function",
+        "prevChunkIds": []
+      },
+      "476": {
+        "chunkId": "2e434d",
+        "hash": "e42cddbb",
+        "encoded": "%E2%94%82%20%20%20%E2%94%94%E2%94%80%E2%94%80%20Collection%20management",
+        "prevChunkIds": []
+      },
+      "477": {
+        "chunkId": "2e434d",
+        "hash": "1548a256",
+        "encoded": "%E2%94%82",
+        "prevChunkIds": []
+      },
+      "478": {
+        "chunkId": "2e434d",
+        "hash": "1a1bd2da",
+        "encoded": "%E2%94%94%E2%94%80%E2%94%80%20README.md%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20#%20This%20file",
+        "prevChunkIds": []
+      },
+      "479": {
+        "chunkId": "2e434d",
+        "hash": "4669b86d",
+        "encoded": "%60%60%60",
+        "prevChunkIds": []
+      },
+      "481": {
+        "chunkId": "2e434d",
+        "hash": "ae2e6102",
+        "encoded": "##%20%F0%9F%A4%9D%20Contributing",
+        "prevChunkIds": []
+      },
+      "483": {
+        "chunkId": "2e434d",
+        "hash": "84553302",
+        "encoded": "Contributions%20are%20welcome!%20Here's%20how%20you%20can%20help:",
+        "prevChunkIds": []
+      },
+      "485": {
+        "chunkId": "2e434d",
+        "hash": "d139b363",
+        "encoded": "1.%20**Fork%20the%20repository**",
+        "prevChunkIds": []
+      },
+      "486": {
+        "chunkId": "2e434d",
+        "hash": "5cc30582",
+        "encoded": "2.%20**Create%20a%20feature%20branch**%20(%60git%20checkout%20-b%20feature/amazing-feature%60)",
+        "prevChunkIds": []
+      },
+      "487": {
+        "chunkId": "2e434d",
+        "hash": "254ce9d0",
+        "encoded": "3.%20**Commit%20your%20changes**%20(%60git%20commit%20-m%20'Add%20amazing%20feature'%60)",
+        "prevChunkIds": []
+      },
+      "488": {
+        "chunkId": "2e434d",
+        "hash": "90621b5b",
+        "encoded": "4.%20**Push%20to%20the%20branch**%20(%60git%20push%20origin%20feature/amazing-feature%60)",
+        "prevChunkIds": []
+      },
+      "489": {
+        "chunkId": "2e434d",
+        "hash": "451fd492",
+        "encoded": "5.%20**Open%20a%20Pull%20Request**",
+        "prevChunkIds": []
+      },
+      "491": {
+        "chunkId": "2e434d",
+        "hash": "371dd10f",
+        "encoded": "###%20Development%20Guidelines",
+        "prevChunkIds": []
+      },
+      "493": {
+        "chunkId": "2e434d",
+        "hash": "54da91e2",
+        "encoded": "-%20Follow%20PEP%208%20style%20guide",
+        "prevChunkIds": []
+      },
+      "494": {
+        "chunkId": "2e434d",
+        "hash": "5c8a3189",
+        "encoded": "-%20Add%20docstrings%20to%20all%20functions",
+        "prevChunkIds": []
+      },
+      "495": {
+        "chunkId": "2e434d",
+        "hash": "f3d8f524",
+        "encoded": "-%20Update%20README.md%20for%20new%20features",
+        "prevChunkIds": []
+      },
+      "496": {
+        "chunkId": "2e434d",
+        "hash": "0a0882be",
+        "encoded": "-%20Test%20with%20both%20AstraDB%20and%20Web%20Crawl%20routes",
+        "prevChunkIds": []
+      },
+      "497": {
+        "chunkId": "2e434d",
+        "hash": "4720ef5b",
+        "encoded": "-%20Ensure%20error%20handling%20is%20comprehensive",
+        "prevChunkIds": []
+      },
+      "499": {
+        "chunkId": "2e434d",
+        "hash": "3f2e1d17",
+        "encoded": "##%20%F0%9F%93%84%20License",
+        "prevChunkIds": []
+      },
+      "501": {
+        "chunkId": "2e434d",
+        "hash": "b4927b48",
+        "encoded": "This%20project%20is%20licensed%20under%20the%20MIT%20License%20-%20see%20the%20%5BLICENSE%5D(LICENSE)%20file%20for%20details.",
+        "prevChunkIds": []
+      },
+      "503": {
+        "chunkId": "2e434d",
+        "hash": "a8fb2aea",
+        "encoded": "##%20%F0%9F%99%8F%20Acknowledgments",
+        "prevChunkIds": []
+      },
+      "505": {
+        "chunkId": "2e434d",
+        "hash": "f7b7df93",
+        "encoded": "-%20**LangChain/LangGraph**%20-%20For%20the%20amazing%20orchestration%20framework",
+        "prevChunkIds": []
+      },
+      "506": {
+        "chunkId": "2e434d",
+        "hash": "58aa8cb8",
+        "encoded": "-%20**DataStax%20AstraDB**%20-%20For%20the%20serverless%20vector%20database",
+        "prevChunkIds": []
+      },
+      "507": {
+        "chunkId": "2e434d",
+        "hash": "c8d3b3b9",
+        "encoded": "-%20**OpenRouter**%20-%20For%20unified%20LLM%20API%20access",
+        "prevChunkIds": []
+      },
+      "508": {
+        "chunkId": "2e434d",
+        "hash": "f6468a6d",
+        "encoded": "-%20**FastAPI**%20-%20For%20the%20excellent%20web%20framework",
+        "prevChunkIds": []
+      },
+      "509": {
+        "chunkId": "2e434d",
+        "hash": "2991d04f",
+        "encoded": "-%20**DuckDuckGo**%20-%20For%20the%20privacy-focused%20search%20API",
+        "prevChunkIds": []
+      },
+      "511": {
+        "chunkId": "2e434d",
+        "hash": "70287af2",
+        "encoded": "##%20%F0%9F%93%9E%20Support",
+        "prevChunkIds": []
+      },
+      "513": {
+        "chunkId": "2e434d",
+        "hash": "4982f4a9",
+        "encoded": "For%20issues,%20questions,%20or%20suggestions:",
+        "prevChunkIds": []
+      },
+      "515": {
+        "chunkId": "2e434d",
+        "hash": "20cfc4a4",
+        "encoded": "1.%20Check%20the%20%5BTroubleshooting%5D(#-troubleshooting)%20section",
+        "prevChunkIds": []
+      },
+      "516": {
+        "chunkId": "2e434d",
+        "hash": "8dcec3ef",
+        "encoded": "2.%20Open%20an%20issue%20on%20GitHub",
+        "prevChunkIds": []
+      },
+      "517": {
+        "chunkId": "2e434d",
+        "hash": "cf49c18a",
+        "encoded": "3.%20Review%20existing%20issues%20for%20solutions",
+        "prevChunkIds": []
+      },
+      "519": {
+        "chunkId": "2e434d",
+        "hash": "cbfce476",
+        "encoded": "---",
+        "prevChunkIds": []
+      },
+      "521": {
+        "chunkId": "2e434d",
+        "hash": "3a32c675",
+        "encoded": "**Built%20with%20%E2%9D%A4%EF%B8%8F%20using%20LangGraph,%20FastAPI,%20and%20AstraDB**",
+        "prevChunkIds": []
+      },
+      "523": {
+        "chunkId": "2e434d",
+        "hash": "cd26f261",
+        "encoded": "**Version:**%203.0.0",
+        "prevChunkIds": []
+      },
+      "524": {
+        "chunkId": "2e434d",
+        "hash": "4c6b2cae",
+        "encoded": "**Python:**%203.13.1",
+        "prevChunkIds": []
+      },
+      "525": {
+        "chunkId": "2e434d",
+        "hash": "22db1fb1",
+        "encoded": "**Last%20Updated:**%202024",
+        "prevChunkIds": []
+      }
+    }
+  }
+}

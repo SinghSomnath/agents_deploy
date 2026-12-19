@@ -1,0 +1,53 @@
+{
+  "langgraph_pdf_webcrawl_router_agent.py": {
+    "filename": "langgraph_pdf_webcrawl_router_agent.py",
+    "path": "langgraph_pdf_webcrawl_router_agent.py",
+    "version": "1.2",
+    "contextFile": null,
+    "chunks": {
+      "7abf7a": {
+        "user": "Somnath Singh",
+        "model": "claude-sonnet-4-5@20250929",
+        "timestamp": 1794345332,
+        "platform": "VisualStudioCode",
+        "product": "AIPP",
+        "productVersion": "3.6.1",
+        "source": "chat",
+        "type": "copyCode",
+        "extraContext": {},
+        "hash": "88ae523a",
+        "messageId": "system_57473fc0-d9f8-11f1-8d51-d3079b9f9742",
+        "codeBlockId": "system_57473fc0-d9f8-11f1-8d51-d3079b9f9742-Codeblock-9",
+        "isActive": true,
+        "hoverData": "\n### Slingshot Generated Code\n\n- **user**: Somnath Singh\n- **model**: claude-sonnet-4-5@20250929\n- **timestamp**: 11/11/2026, 2:45:32 AM\n- **source**: chat\n- **type**: copyCode\n"
+      }
+    },
+    "lines": {
+      "0": {
+        "chunkId": "7abf7a",
+        "hash": "9cef9ccb",
+        "encoded": "%22%22%22",
+        "prevChunkIds": []
+      },
+      "49": {
+        "chunkId": "7abf7a",
+        "hash": "5fd79e81",
+        "encoded": "%22%22%22",
+        "prevChunkIds": []
+      },
+      "77": {
+        "chunkId": "7abf7a",
+        "hash": "649d14f2",
+        "encoded": ")",
+        "prevChunkIds": []
+      },
+      "85": {
+        "chunkId": "7abf7a",
+        "hash": "f98ed38b",
+        "encoded": ")",
+        "prevChunkIds": []
+      }
+    },
+    "_prevLineCount": 838
+  }
+}

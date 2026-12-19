@@ -1,0 +1,49 @@
+{
+  "filename": "abc.ps1",
+  "path": "abc.ps1",
+  "version": "1.1",
+  "files": {
+    "fbd4bc20": {
+      "value": [
+        {
+          "programming_language": "PowerShell",
+          "fileName": "abc.ps1",
+          "relativeFilePath": "abc.ps1",
+          "startLine": [
+            1
+          ],
+          "endLine": [
+            11
+          ]
+        }
+      ]
+    },
+    "dc543774": {
+      "value": [
+        {
+          "programming_language": "PowerShell",
+          "fileName": "abc.ps1",
+          "relativeFilePath": "abc.ps1",
+          "startLine": [
+            1
+          ],
+          "endLine": [
+            46
+          ]
+        }
+      ]
+    }
+  },
+  "promptMessage": {
+    "65c92375": {
+      "value": "the output of option 3 script saved in abc.ps1 saved  shows nothing >>>> (base) PS C:\\ws-all\\agents_deploy> .\\abc.ps1\n(base) PS C:\\ws-all\\agents_deploy>"
+    },
+    "037348f7": {
+      "value": "now it gives below output >>> (base) PS C:\\ws-all\\agents_deploy> .\\abc.ps1 > nn.txt\nâœ… Connection successful to https://openrouter.ai\n\nCertificate Details:\n-------------------\nIssuer:  E=certadmin@netskope.com, CN=ca.publicisgroupe.de.goskope.com, OU=cd850a461d174b1e7a0db97048ad4a25, O=Publicis Groupe, L=london, S=GB, C=GB\nSubject: CN=openrouter.ai\nValid From: 9/8/2026 4:31:05 PM\nValid To:   10/8/2027 4:31:05 PM\n\nâš ï¸  This appears to be a CORPORATE PROXY certificate!\n   Your network is interc"
+    }
+  },
+  "localPrompts": {},
+  "remotePrompts": {},
+  "figma": {},
+  "jira": {}
+}

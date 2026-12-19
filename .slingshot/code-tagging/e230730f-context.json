@@ -1,0 +1,49 @@
+{
+  "filename": "config.py",
+  "path": "config.py",
+  "version": "1.1",
+  "files": {
+    "04d670bf": {
+      "value": [
+        {
+          "programming_language": "Python",
+          "fileName": "langgraph_pdf_webcrawl_router_agent.py",
+          "relativeFilePath": "langgraph_pdf_webcrawl_router_agent.py",
+          "startLine": [
+            1
+          ],
+          "endLine": [
+            899
+          ]
+        }
+      ]
+    },
+    "2637b063": {
+      "value": [
+        {
+          "programming_language": "Python",
+          "fileName": "config.py",
+          "relativeFilePath": "c:\\ws-all\\agents_deploy\\config.py",
+          "startLine": [
+            1
+          ],
+          "endLine": [
+            198
+          ]
+        }
+      ]
+    }
+  },
+  "promptMessage": {
+    "ab7a64fd": {
+      "value": "now it's giving this eror , please fix >>>> 🔑 Using OpenRouter API key for LLM (model: qwen/qwen3-235b-a22b)\n🔑 Using OpenRouter API key for embeddings\nc:\\ws-all\\agents_deploy\\.venv\\Lib\\site-packages\\langchain_openai\\embeddings\\base.py:272: UserWarning: WARNING! encoding_format is not default parameter.\n                    encoding_format was transferred to model_kwargs.\n                    Please confirm that encoding_format is what you intended.\n  warnings.warn(\n🔍 Resolving AstraDB host: d02"
+    },
+    "7027f2ff": {
+      "value": "In the commit message wI want to delete the .env file change logs - how can I do that"
+    }
+  },
+  "localPrompts": {},
+  "remotePrompts": {},
+  "figma": {},
+  "jira": {}
+}
